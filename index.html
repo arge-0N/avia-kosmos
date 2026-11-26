@@ -10,17 +10,11 @@
   <canvas id="star-canvas"></canvas>
   
   <header>
-    <div class="logo-container">
-      <!-- Логотип с запасным вариантом, если картинки нет -->
-      <img src="img/sunny_city_logo.png" alt="Солнечный город" class="school-logo" onerror="this.outerHTML='<span style=\'color:#ff7b00; font-weight:900; font-size:1.2rem; font-family:Russo One;\'>☀️ СОЛНЕЧНЫЙ ГОРОД</span>'">
-      <a href="index.html" class="logo">🚀 Космо-Гид</a>
-    </div>
-    
+    <a href="index.html" class="logo">🚀 Космо-Гид</a>
     <div id="searchContainer">
       <input type="text" id="searchInput" placeholder="Найти героя или ракету...">
       <div id="searchResults" style="display:none; position:absolute; top:110%; left:0; width:100%; background:#0f172a; border:1px solid #00d2ff; border-radius:12px; z-index:1000; max-height:300px; overflow-y:auto;"></div>
     </div>
-
     <nav>
       <a href="index.html" class="active">🏠 Главная</a>
       <div class="dropdown">
@@ -49,6 +43,10 @@
   <main>
     <section class="hero">
       <div class="hero-text">
+        <div class="hero-logo-container" id="drag-logo-container">
+          <img src="img/logo.png" alt="Солнечный город" class="hero-logo" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';">
+          <div id="logo-fallback" class="logo-fallback" style="display:none;">☀️ СОЛНЕЧНЫЙ ГОРОД</div>
+        </div>
         <span class="badge">Для юных исследователей</span>
         <h1>Открой для себя историю космоса!</h1>
         <p>Узнай, как люди покоряли небо и звёзды. Играй, читай и собирай награды!</p>
@@ -57,9 +55,9 @@
           <a href="pages/games.html" class="btn btn-secondary">В игры 🎮</a>
         </div>
       </div>
+      
       <div class="hero-image">
-        <!-- Железобетонная ссылка на фото Гагарина (сработает всегда) -->
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Yuri_Gagarin_in_1961.jpg/400px-Yuri_Gagarin_in_1961.jpg" alt="Юрий Гагарин" style="border-radius: 30px; box-shadow: 0 10px 30px rgba(0,210,255,0.3);">
+        <img src="img/gagarin-hero.png" alt="Юрий Гагарин" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Yuri_Gagarin_%281961%29.jpg/600px-Yuri_Gagarin_%281961%29.jpg'; this.onerror=null;">
       </div>
     </section>
 

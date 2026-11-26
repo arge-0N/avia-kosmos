@@ -43,11 +43,44 @@
 
     #confetti-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
   </style>
+  <style>
+    /* ЖЕСТКИЙ ФИКС ДЛЯ СТРАНИЦЫ КВИЗА */
+    .option-btn, .option-btn:link, .option-btn:visited {
+      color: #ffffff !important;
+      background: rgba(15, 23, 42, 0.8) !important;
+      border: 2px solid rgba(255, 255, 255, 0.2) !important;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: #ffd60a !important;
+      background: rgba(255, 214, 10, 0.1) !important;
+      color: #ffffff !important;
+    }
+    .question-text {
+      color: #ffffff !important;
+    }
+    .quiz-header div {
+      color: #ffffff !important;
+    }
+    .quiz-header .timer-box {
+      color: #ff4d4d !important;
+      border-color: #ff4d4d !important;
+    }
+    .lifeline-btn {
+      color: #00d2ff !important;
+      border-color: #00d2ff !important;
+    }
+    .explanation {
+      color: #ffffff !important;
+    }
+    .result-screen h2, .result-rank, .result-score {
+      color: #ffffff !important;
+    }
+  </style>
 </head>
 <body>
   <canvas id="star-canvas"></canvas>
   <header>
-    <a href="../index.html" class="logo">Российская авиация и космос</a>
+    <a href="../index.html" class="logo">🚀 Космо-Гид</a>
     <nav>
       <a href="../index.html">Главная</a>
       <div class="dropdown">

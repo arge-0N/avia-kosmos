@@ -17,27 +17,16 @@ document.addEventListener("DOMContentLoaded", () => {
         { title: "Валентина Терешкова", url: "articles/tereshkova.html", keywords: "женщина чайка" },
         { title: "Белка и Стрелка", url: "articles/belka_strelka.html", keywords: "собаки животные" }
     ];
-
     const input = document.getElementById('searchInput');
     const resultsBox = document.getElementById('searchResults');
     if (!input || !resultsBox) return;
-
     const isSubfolder = window.location.pathname.includes('/pages/') || window.location.pathname.includes('/articles/');
     const basePath = isSubfolder ? '../' : '';
-
     input.addEventListener('input', function() {
         let query = this.value.toLowerCase().trim();
         resultsBox.innerHTML = '';
-        
-        if (query.length < 2) {
-            resultsBox.style.display = 'none';
-            return;
-        }
-
-        const filtered = searchIndex.filter(item => 
-            item.title.toLowerCase().includes(query) || item.keywords.toLowerCase().includes(query)
-        );
-
+        if (query.length < 2) { resultsBox.style.display = 'none'; return; }
+        const filtered = searchIndex.filter(item => item.title.toLowerCase().includes(query) || item.keywords.toLowerCase().includes(query));
         if (filtered.length > 0) {
             resultsBox.style.display = 'block';
             filtered.forEach(item => {
@@ -54,10 +43,24 @@ document.addEventListener("DOMContentLoaded", () => {
             resultsBox.innerHTML = '<div style="padding:10px; color:#94a3b8; text-align:center;">Ничего не найдено</div>';
         }
     });
-
     document.addEventListener('click', (e) => {
-        if (!document.getElementById('searchContainer').contains(e.target)) {
-            resultsBox.style.display = 'none';
+        if (!document.getElementById('searchContainer').contains(e.target)) resultsBox.style.display = 'none';
+    });
+});
+document.addEventListener('DOMContentLoaded', () => {
+    const dropdowns = document.querySelectorAll('.dropdown');
+    dropdowns.forEach(dropdown => {
+        const btn = dropdown.querySelector('.dropbtn');
+        const content = dropdown.querySelector('.dropdown-content');
+        if (btn && content) {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault(); e.stopPropagation();
+                document.querySelectorAll('.dropdown-content').forEach(c => { if (c !== content) c.classList.remove('show'); });
+                content.classList.toggle('show');
+            });
         }
+    });
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.dropdown')) { document.querySelectorAll('.dropdown-content').forEach(c => c.classList.remove('show')); }
     });
 });

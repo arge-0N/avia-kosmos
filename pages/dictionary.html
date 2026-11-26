@@ -16,11 +16,68 @@
     .term-definition { padding: 0 20px 20px 20px; color: var(--text-muted); font-size: 1.1rem; line-height: 1.6; border-top: 1px solid var(--border); margin-top: 10px; padding-top: 15px; animation: fadeIn 0.4s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
   </style>
+  <style>
+    /* Жесткие стили для блоков словаря */
+    main details, 
+    main .dict-card,
+    main > div > div,
+    main .dictionary-grid > div {
+      background: rgba(15, 23, 42, 0.8) !important;
+      border: 2px solid rgba(255, 255, 255, 0.15) !important;
+      border-radius: 15px !important;
+      margin-bottom: 15px !important;
+      padding: 20px !important;
+      transition: all 0.3s ease !important;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3) !important;
+      cursor: pointer;
+    }
+
+    main details:hover, 
+    main .dict-card:hover,
+    main > div > div:hover,
+    main .dictionary-grid > div:hover {
+      border-color: #00d2ff !important;
+      box-shadow: 0 0 15px rgba(0, 210, 255, 0.3) !important;
+      transform: translateY(-3px) !important;
+    }
+
+    main summary,
+    main .dict-title {
+      font-size: 1.2rem !important;
+      font-weight: 800 !important;
+      color: #ffffff !important;
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      list-style: none !important;
+    }
+
+    main summary::-webkit-details-marker { display: none !important; }
+    
+    /* Плюсик делаем желтым */
+    main summary span,
+    main summary::after,
+    main .dict-title span {
+      color: #ffd60a !important;
+      font-size: 1.5rem !important;
+      font-weight: 900 !important;
+    }
+
+    /* Текст при раскрытии */
+    main details p,
+    main .dict-content {
+      margin-top: 15px !important;
+      color: #cbd5e1 !important;
+      font-size: 1.05rem !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+      padding-top: 15px !important;
+    }
+  </style>
 </head>
 <body>
   <canvas id="star-canvas"></canvas>
   <header>
-    <a href="../index.html" class="logo">Российская авиация и космос</a>
+    <a href="../index.html" class="logo">🚀 Космо-Гид</a>
     <nav>
       <a href="../index.html">Главная</a>
       <div class="dropdown">
@@ -46,7 +103,7 @@
     </nav>
   </header>
   <main>
-    <section class="hero" style="padding: 20px 0 40px;">
+    <section class="hero page-header" style="padding: 20px 0 40px;">
       <h1>Космический словарь</h1>
       <p>Нажми на термин, чтобы узнать его значение простыми словами</p>
     </section>

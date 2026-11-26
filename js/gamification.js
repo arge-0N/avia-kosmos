@@ -25,7 +25,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     };
 
-    // Логика чтения статей
     if (window.location.pathname.includes('/articles/')) {
         let readArticles = JSON.parse(localStorage.getItem('readArticles') || '[]');
         let articleName = window.location.pathname.split('/').pop();
@@ -35,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         if (readArticles.length >= 3) setTimeout(() => window.unlockAchievement('reader'), 1000);
     }
-});// Автоматическая выдача достижения за посещение игровой зоны
+});
 document.addEventListener('DOMContentLoaded', () => {
     if (window.location.pathname.includes('games.html')) {
         let unlocked = JSON.parse(localStorage.getItem('unlocked_achievements')) || [];
