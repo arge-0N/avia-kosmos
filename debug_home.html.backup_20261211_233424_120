@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Космический гид | Авиация и Космос</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="star-canvas"></canvas>
+  
+  <header>
+    <a href="index.html" class="logo">🚀 Космо-Гид</a>
+    <div id="searchContainer">
+      <input type="text" id="searchInput" placeholder="Найти героя или ракету...">
+      <div id="searchResults" style="display:none; position:absolute; top:110%; left:0; width:100%; background:#0f172a; border:1px solid #00d2ff; border-radius:12px; z-index:1000; max-height:300px; overflow-y:auto;"></div>
+    </div>
+    <nav>
+      <a href="index.html" class="active">🏠 Главная</a>
+      <div class="dropdown">
+        <button class="dropbtn">📚 Обучение ▾</button>
+        <div class="dropdown-content">
+          <a href="pages/timeline.html">Лента времени</a>
+          <a href="pages/heroes.html">Личности</a>
+          <a href="pages/training.html">Подготовка</a>
+          <a href="pages/map.html">Карта героев</a>
+          <a href="pages/dictionary.html">Словарь</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="dropbtn">🎮 Игры ▾</button>
+        <div class="dropdown-content">
+          <a href="pages/games.html">Игровая зона</a>
+          <a href="pages/quiz.html">Квиз</a>
+          <a href="pages/achievements.html">Достижения</a>
+          <a href="pages/device.html">Устройство</a>
+        </div>
+      </div>
+      <a href="pages/parents.html">ℹ️ О сайте</a>
+    </nav>
+  </header>
+
+  <main>
+            <section class="hero">
+      <div class="hero-text">
+        <div class="hero-logo-container" id="drag-logo">
+          <img src="img/logo.png" alt="Солнечный город" class="hero-logo" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';">
+          <div id="logo-fallback" class="logo-fallback" style="display:none;">☀️ СОЛНЕЧНЫЙ ГОРОД</div>
+        </div>
+        <span class="badge">Для юных исследователей</span>
+        <h1>Открой для себя историю космоса!</h1>
+        <p>Узнай, как люди покоряли небо и звёзды. Играй, читай и собирай награды!</p>
+        <div class="hero-buttons">
+          <a href="pages/timeline.html" class="btn btn-primary">Начать путешествие</a>
+          <a href="pages/games.html" class="btn btn-secondary">В игры 🎮</a>
+        </div>
+      </div>
+      <div class="hero-image" id="drag-gagarin-container">
+        <img src="img/gagarin-hero.png" alt="Юрий Гагарин" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Yuri_Gagarin_%281961%29.jpg/600px-Yuri_Gagarin_%281961%29.jpg'; this.onerror=null;">
+      </div>
+    </section>
+
+    <h2 class="section-title">🕰️ Лента времени</h2>
+    <div class="timeline-wrapper">
+      <div class="timeline">
+        <a href="pages/timeline.html" class="timeline-item"><span class="year">1913</span><p>«Русский витязь»</p></a>
+        <a href="pages/timeline.html" class="timeline-item"><span class="year">1937</span><p>Перелёт Чкалова</p></a>
+        <a href="pages/timeline.html" class="timeline-item"><span class="year">1957</span><p>Первый спутник</p></a>
+        <a href="pages/timeline.html" class="timeline-item"><span class="year">1960</span><p>Белка и Стрелка</p></a>
+        <a href="pages/timeline.html" class="timeline-more"><div class="arrow">→</div><span>Все события</span></a>
+      </div>
+    </div>
+
+    <h2 class="section-title">⭐ Выдающиеся личности</h2>
+    <div class="cards-grid">
+      <article class="card">
+        <div class="card-icon">👨‍🚀</div>
+        <h3>Юрий Гагарин</h3>
+        <p>Первый человек в мировой истории, совершивший полёт в космическое пространство.</p>
+        <a href="articles/gagarin.html" class="card-link">Читать историю →</a>
+      </article>
+      <article class="card">
+        <div class="card-icon">🛠️</div>
+        <h3>Сергей Королёв</h3>
+        <p>Главный конструктор ракетно-космических систем, отец советской космонавтики.</p>
+        <a href="articles/korolev.html" class="card-link">Читать историю →</a>
+      </article>
+      <article class="card">
+        <div class="card-icon">✈️</div>
+        <h3>Валерий Чкалов</h3>
+        <p>Легендарный лётчик-испытатель, совершивший первый беспосадочный перелёт через Северный полюс.</p>
+        <a href="articles/chkalov.html" class="card-link">Читать историю →</a>
+      </article>
+      <article class="card">
+        <div class="card-icon">🛩️</div>
+        <h3>Павел Сухой</h3>
+        <p>Авиаконструктор, создавший легендарные истребители и бомбардировщики марки «Су».</p>
+        <a href="articles/sukhoi.html" class="card-link">Читать историю →</a>
+      </article>
+    </div>
+
+    <div class="all-heroes-wrapper">
+      <a href="pages/heroes.html" class="btn btn-outline">Посмотреть всех героев</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>Сайт разработал <strong>Павлов Андрей Эдуардович</strong></p>
+      <p>Ученик центра дополнительного образования «Солнечный город»</p>
+      <p class="sources">Учебный проект. Источники: <a href="https://www.roscosmos.ru/" target="_blank">Роскосмос</a> и <a href="https://ru.ruwiki.ru/" target="_blank">Рувики</a>.</p>
+    </div>
+  </footer>
+
+  <script src="js/stars.js"></script>
+  <script src="js/gamification.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/mascot.js"></script>
+  <!-- ПАНЕЛЬ ОТЛАДКИ -->
+  <div id="debug-panel" style="position:fixed; bottom:20px; right:20px; background:rgba(15, 23, 42, 0.95); padding:20px; border:2px solid #00f0ff; border-radius:15px; color:white; z-index:999999; width:320px; box-shadow: 0 0 30px rgba(0,240,255,0.4); font-family:'Nunito', sans-serif;">
+    <h3 style="margin-top:0; color:#00f0ff; font-family:'Russo One', sans-serif;">🛠 Настройка</h3>
+    <p style="font-size:0.9rem; margin-bottom:15px;">Перетаскивай картинки мышкой. Меняй размер ползунками. Скопируй код внизу.</p>
+    
+    <label style="display:block; margin-bottom:10px; font-size:0.9rem;">Размер логотипа: <span id="logo-val">180</span>px</label>
+    <input type="range" id="logo-size" min="50" max="300" value="180" style="width:100%; margin-bottom:15px; cursor:pointer;">
+
+    <label style="display:block; margin-bottom:10px; font-size:0.9rem;">Размер Гагарина: <span id="gagarin-val">500</span>px</label>
+    <input type="range" id="gagarin-size" min="200" max="1000" value="500" style="width:100%; margin-bottom:15px; cursor:pointer;">
+
+    <textarea id="output-css" style="width:100%; height:120px; background:#000; color:#0f0; border:1px solid #333; border-radius:8px; padding:10px; font-family:monospace; font-size:0.85rem; margin-top:10px;" readonly></textarea>
+    
+    <button onclick="document.getElementById('output-css').select(); document.execCommand('copy'); alert('CSS скопирован! Вставь его мне в чат.')" style="width:100%; margin-top:10px; background:#ff7b00; color:#fff; border:none; padding:10px; border-radius:8px; font-weight:bold; cursor:pointer;">Скопировать CSS</button>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const dragLogo = document.getElementById('drag-logo');
+      const dragGagarin = document.querySelector('.hero-image img');
+      const logoSizeInput = document.getElementById('logo-size');
+      const gagarinSizeInput = document.getElementById('gagarin-size');
+      const logoVal = document.getElementById('logo-val');
+      const gagarinVal = document.getElementById('gagarin-val');
+      const outputCss = document.getElementById('output-css');
+
+      // --- СЛАЙДЕРЫ РАЗМЕРА ---
+      logoSizeInput.addEventListener('input', (e) => {
+        logoVal.innerText = e.target.value;
+        dragLogo.style.width = e.target.value + 'px';
+        dragLogo.style.height = e.target.value + 'px';
+        updateOutput();
+      });
+
+      gagarinSizeInput.addEventListener('input', (e) => {
+        gagarinVal.innerText = e.target.value;
+        dragGagarin.style.width = e.target.value + 'px';
+        dragGagarin.style.maxWidth = 'none';
+        updateOutput();
+      });
+
+      // --- ПЕРЕТАСКИВАНИЕ ---
+      let selectedElement = null;
+      let offsetX = 0, offsetY = 0;
+
+      function makeDraggable(el) {
+        el.style.cursor = 'move';
+        el.style.position = 'relative';
+        
+        el.addEventListener('mousedown', (e) => {
+          selectedElement = el;
+          const rect = el.getBoundingClientRect();
+          offsetX = e.clientX - rect.left;
+          offsetY = e.clientY - rect.top;
+          e.preventDefault();
+        });
+      }
+
+      makeDraggable(dragLogo);
+      makeDraggable(dragGagarin);
+
+      document.addEventListener('mousemove', (e) => {
+        if (!selectedElement) return;
+        
+        const x = e.clientX - offsetX;
+        const y = e.clientY - offsetY;
+        
+        // Вычисляем сдвиг относительно родителя
+        const parentRect = selectedElement.parentElement.getBoundingClientRect();
+        const left = x - parentRect.left;
+        const top = y - parentRect.top;
+
+        selectedElement.style.left = left + 'px';
+        selectedElement.style.top = top + 'px';
+        
+        updateOutput();
+      });
+
+      document.addEventListener('mouseup', () => {
+        selectedElement = null;
+      });
+
+      // --- ВЫВОД CSS ---
+      function updateOutput() {
+        const logoSize = logoSizeInput.value;
+        const gagarinSize = gagarinSizeInput.value;
+        
+        const logoTop = dragLogo.style.top || '0px';
+        const logoLeft = dragLogo.style.left || '0px';
+        
+        const gagarinTop = dragGagarin.style.top || '0px';
+        const gagarinLeft = dragGagarin.style.left || '0px';
+
+        outputCss.value = 
+`/* Логотип */
+.hero-logo-container {
+  width: ${logoSize}px !important;
+  height: ${logoSize}px !important;
+  position: relative !important;
+  top: ${logoTop} !important;
+  left: ${logoLeft} !important;
+}
+
+/* Гагарин */
+.hero-image img {
+  width: ${gagarinSize}px !important;
+  max-width: none !important;
+  position: relative !important;
+  top: ${gagarinTop} !important;
+  left: ${gagarinLeft} !important;
+}`;
+      }
+      
+      updateOutput();
+    });
+  </script>
+</body>
+</html>
