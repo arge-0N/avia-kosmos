@@ -1,43 +1,43 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Космический гид | Авиация и Космос</title>
+  <title>РљРѕСЃРјРёС‡РµСЃРєРёР№ РіРёРґ | РђРІРёР°С†РёСЏ Рё РљРѕСЃРјРѕСЃ</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <canvas id="star-canvas"></canvas>
   
   <header>
-    <a href="index.html" class="logo">🚀 Космо-Гид</a>
+    <a href="index.html" class="logo">рџљЂ РљРѕСЃРјРѕ-Р“РёРґ</a>
     <div id="searchContainer">
-      <input type="text" id="searchInput" placeholder="Найти героя или ракету...">
+      <input type="text" id="searchInput" placeholder="РќР°Р№С‚Рё РіРµСЂРѕСЏ РёР»Рё СЂР°РєРµС‚Сѓ...">
       <div id="searchResults" style="display:none; position:absolute; top:110%; left:0; width:100%; background:#0f172a; border:1px solid #00d2ff; border-radius:12px; z-index:1000; max-height:300px; overflow-y:auto;"></div>
     </div>
     <nav>
-      <a href="index.html" class="active">🏠 Главная</a>
+      <a href="index.html" class="active">рџЏ  Р“Р»Р°РІРЅР°СЏ</a>
       <div class="dropdown">
-        <button class="dropbtn">📚 Обучение ▾</button>
+        <button class="dropbtn">рџ“љ РћР±СѓС‡РµРЅРёРµ в–ѕ</button>
         <div class="dropdown-content">
-          <a href="pages/timeline.html">Лента времени</a>
-          <a href="pages/heroes.html">Личности</a>
-          <a href="pages/training.html">Подготовка</a>
-          <a href="pages/map.html">Карта героев</a>
-          <a href="pages/dictionary.html">Словарь</a>
+          <a href="pages/timeline.html">Р›РµРЅС‚Р° РІСЂРµРјРµРЅРё</a>
+          <a href="pages/heroes.html">Р›РёС‡РЅРѕСЃС‚Рё</a>
+          <a href="pages/training.html">РџРѕРґРіРѕС‚РѕРІРєР°</a>
+          <a href="pages/map.html">РљР°СЂС‚Р° РіРµСЂРѕРµРІ</a>
+          <a href="pages/dictionary.html">РЎР»РѕРІР°СЂСЊ</a>
         </div>
       </div>
       <div class="dropdown">
-        <button class="dropbtn">🎮 Игры ▾</button>
+        <button class="dropbtn">рџЋ® РРіСЂС‹ в–ѕ</button>
         <div class="dropdown-content">
-          <a href="builder.html">Авиаконструктор</a>
-          <a href="rocket.html">Космический рейс</a>
-          <a href="pages/quiz.html">Квиз</a>
-          <a href="pages/achievements.html">Достижения</a>
-          <a href="pages/device.html">Устройство</a>
+          <a href="pages/builder.html">РђРІРёР°РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ</a>
+          <a href="pages/rocket.html">РљРѕСЃРјРёС‡РµСЃРєРёР№ СЂРµР№СЃ</a>
+          <a href="pages/quiz.html">РљРІРёР·</a>
+          <a href="pages/achievements.html">Р”РѕСЃС‚РёР¶РµРЅРёСЏ</a>
+          <a href="pages/device.html">РЈСЃС‚СЂРѕР№СЃС‚РІРѕ</a>
         </div>
       </div>
-      <a href="pages/parents.html">ℹ️ О сайте</a>
+      <a href="pages/parents.html">в„№пёЏ Рћ СЃР°Р№С‚Рµ</a>
     </nav>
   </header>
 
@@ -45,72 +45,72 @@
     <section class="hero">
       <div class="hero-text">
         <div class="hero-logo-container" id="drag-logo-container">
-          <img src="img/logo.png" alt="Солнечный город" class="hero-logo" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';">
-          <div id="logo-fallback" class="logo-fallback" style="display:none;">☀️ СОЛНЕЧНЫЙ ГОРОД</div>
+          <img src="img/logo.png" alt="РЎРѕР»РЅРµС‡РЅС‹Р№ РіРѕСЂРѕРґ" class="hero-logo" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='block';">
+          <div id="logo-fallback" class="logo-fallback" style="display:none;">вЂпёЏ РЎРћР›РќР•Р§РќР«Р™ Р“РћР РћР”</div>
         </div>
-        <span class="badge">Для юных исследователей</span>
-        <h1>Открой для себя историю космоса!</h1>
-        <p>Узнай, как люди покоряли небо и звёзды. Играй, читай и собирай награды!</p>
+        <span class="badge">Р”Р»СЏ СЋРЅС‹С… РёСЃСЃР»РµРґРѕРІР°С‚РµР»РµР№</span>
+        <h1>РћС‚РєСЂРѕР№ РґР»СЏ СЃРµР±СЏ РёСЃС‚РѕСЂРёСЋ РєРѕСЃРјРѕСЃР°!</h1>
+        <p>РЈР·РЅР°Р№, РєР°Рє Р»СЋРґРё РїРѕРєРѕСЂСЏР»Рё РЅРµР±Рѕ Рё Р·РІС‘Р·РґС‹. РРіСЂР°Р№, С‡РёС‚Р°Р№ Рё СЃРѕР±РёСЂР°Р№ РЅР°РіСЂР°РґС‹!</p>
         <div class="hero-buttons">
-          <a href="pages/timeline.html" class="btn btn-primary">Начать путешествие</a>
-          <a href="pages/games.html" class="btn btn-secondary">В игры 🎮</a>
+          <a href="pages/timeline.html" class="btn btn-primary">РќР°С‡Р°С‚СЊ РїСѓС‚РµС€РµСЃС‚РІРёРµ</a>
+          <a href="pages/games.html" class="btn btn-secondary">Р’ РёРіСЂС‹ рџЋ®</a>
         </div>
       </div>
       
       <div class="hero-image">
-        <img src="img/gagarin-hero.png" alt="Юрий Гагарин" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Yuri_Gagarin_%281961%29.jpg/600px-Yuri_Gagarin_%281961%29.jpg'; this.onerror=null;">
+        <img src="img/gagarin-hero.png" alt="Р®СЂРёР№ Р“Р°РіР°СЂРёРЅ" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Yuri_Gagarin_%281961%29.jpg/600px-Yuri_Gagarin_%281961%29.jpg'; this.onerror=null;">
       </div>
     </section>
 
-    <h2 class="section-title">🕰️ Лента времени</h2>
+    <h2 class="section-title">рџ•°пёЏ Р›РµРЅС‚Р° РІСЂРµРјРµРЅРё</h2>
     <div class="timeline-wrapper">
       <div class="timeline">
-        <a href="pages/timeline.html" class="timeline-item"><span class="year">1913</span><p>«Русский витязь»</p></a>
-        <a href="pages/timeline.html" class="timeline-item"><span class="year">1937</span><p>Перелёт Чкалова</p></a>
-        <a href="pages/timeline.html" class="timeline-item"><span class="year">1957</span><p>Первый спутник</p></a>
-        <a href="pages/timeline.html" class="timeline-item"><span class="year">1960</span><p>Белка и Стрелка</p></a>
-        <a href="pages/timeline.html" class="timeline-more"><div class="arrow">→</div><span>Все события</span></a>
+        <a href="pages/timeline.html" class="timeline-item"><span class="year">1913</span><p>В«Р СѓСЃСЃРєРёР№ РІРёС‚СЏР·СЊВ»</p></a>
+        <a href="pages/timeline.html" class="timeline-item"><span class="year">1937</span><p>РџРµСЂРµР»С‘С‚ Р§РєР°Р»РѕРІР°</p></a>
+        <a href="pages/timeline.html" class="timeline-item"><span class="year">1957</span><p>РџРµСЂРІС‹Р№ СЃРїСѓС‚РЅРёРє</p></a>
+        <a href="pages/timeline.html" class="timeline-item"><span class="year">1960</span><p>Р‘РµР»РєР° Рё РЎС‚СЂРµР»РєР°</p></a>
+        <a href="pages/timeline.html" class="timeline-more"><div class="arrow">в†’</div><span>Р’СЃРµ СЃРѕР±С‹С‚РёСЏ</span></a>
       </div>
     </div>
 
-    <h2 class="section-title">⭐ Выдающиеся личности</h2>
+    <h2 class="section-title">в­ђ Р’С‹РґР°СЋС‰РёРµСЃСЏ Р»РёС‡РЅРѕСЃС‚Рё</h2>
     <div class="cards-grid">
       <article class="card">
-        <div class="card-icon">👨‍🚀</div>
-        <h3>Юрий Гагарин</h3>
-        <p>Первый человек в мировой истории, совершивший полёт в космическое пространство.</p>
-        <a href="articles/gagarin.html" class="card-link">Читать историю →</a>
+        <div class="card-icon">рџ‘ЁвЂЌрџљЂ</div>
+        <h3>Р®СЂРёР№ Р“Р°РіР°СЂРёРЅ</h3>
+        <p>РџРµСЂРІС‹Р№ С‡РµР»РѕРІРµРє РІ РјРёСЂРѕРІРѕР№ РёСЃС‚РѕСЂРёРё, СЃРѕРІРµСЂС€РёРІС€РёР№ РїРѕР»С‘С‚ РІ РєРѕСЃРјРёС‡РµСЃРєРѕРµ РїСЂРѕСЃС‚СЂР°РЅСЃС‚РІРѕ.</p>
+        <a href="articles/gagarin.html" class="card-link">Р§РёС‚Р°С‚СЊ РёСЃС‚РѕСЂРёСЋ в†’</a>
       </article>
       <article class="card">
-        <div class="card-icon">🛠️</div>
-        <h3>Сергей Королёв</h3>
-        <p>Главный конструктор ракетно-космических систем, отец советской космонавтики.</p>
-        <a href="articles/korolev.html" class="card-link">Читать историю →</a>
+        <div class="card-icon">рџ› пёЏ</div>
+        <h3>РЎРµСЂРіРµР№ РљРѕСЂРѕР»С‘РІ</h3>
+        <p>Р“Р»Р°РІРЅС‹Р№ РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ СЂР°РєРµС‚РЅРѕ-РєРѕСЃРјРёС‡РµСЃРєРёС… СЃРёСЃС‚РµРј, РѕС‚РµС† СЃРѕРІРµС‚СЃРєРѕР№ РєРѕСЃРјРѕРЅР°РІС‚РёРєРё.</p>
+        <a href="articles/korolev.html" class="card-link">Р§РёС‚Р°С‚СЊ РёСЃС‚РѕСЂРёСЋ в†’</a>
       </article>
       <article class="card">
-        <div class="card-icon">✈️</div>
-        <h3>Валерий Чкалов</h3>
-        <p>Легендарный лётчик-испытатель, совершивший первый беспосадочный перелёт через Северный полюс.</p>
-        <a href="articles/chkalov.html" class="card-link">Читать историю →</a>
+        <div class="card-icon">вњ€пёЏ</div>
+        <h3>Р’Р°Р»РµСЂРёР№ Р§РєР°Р»РѕРІ</h3>
+        <p>Р›РµРіРµРЅРґР°СЂРЅС‹Р№ Р»С‘С‚С‡РёРє-РёСЃРїС‹С‚Р°С‚РµР»СЊ, СЃРѕРІРµСЂС€РёРІС€РёР№ РїРµСЂРІС‹Р№ Р±РµСЃРїРѕСЃР°РґРѕС‡РЅС‹Р№ РїРµСЂРµР»С‘С‚ С‡РµСЂРµР· РЎРµРІРµСЂРЅС‹Р№ РїРѕР»СЋСЃ.</p>
+        <a href="articles/chkalov.html" class="card-link">Р§РёС‚Р°С‚СЊ РёСЃС‚РѕСЂРёСЋ в†’</a>
       </article>
       <article class="card">
-        <div class="card-icon">🛩️</div>
-        <h3>Павел Сухой</h3>
-        <p>Авиаконструктор, создавший легендарные истребители и бомбардировщики марки «Су».</p>
-        <a href="articles/sukhoi.html" class="card-link">Читать историю →</a>
+        <div class="card-icon">рџ›©пёЏ</div>
+        <h3>РџР°РІРµР» РЎСѓС…РѕР№</h3>
+        <p>РђРІРёР°РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ, СЃРѕР·РґР°РІС€РёР№ Р»РµРіРµРЅРґР°СЂРЅС‹Рµ РёСЃС‚СЂРµР±РёС‚РµР»Рё Рё Р±РѕРјР±Р°СЂРґРёСЂРѕРІС‰РёРєРё РјР°СЂРєРё В«РЎСѓВ».</p>
+        <a href="articles/sukhoi.html" class="card-link">Р§РёС‚Р°С‚СЊ РёСЃС‚РѕСЂРёСЋ в†’</a>
       </article>
     </div>
 
     <div class="all-heroes-wrapper">
-      <a href="pages/heroes.html" class="btn btn-outline">Посмотреть всех героев</a>
+      <a href="pages/heroes.html" class="btn btn-outline">РџРѕСЃРјРѕС‚СЂРµС‚СЊ РІСЃРµС… РіРµСЂРѕРµРІ</a>
     </div>
   </main>
 
   <footer>
     <div class="footer-content">
-      <p>Сайт разработал <strong>Павлов Андрей Эдуардович</strong></p>
-      <p>Ученик центра дополнительного образования «Солнечный город»</p>
-      <p class="sources">Учебный проект. Источники: <a href="https://www.roscosmos.ru/" target="_blank">Роскосмос</a> и <a href="https://ru.ruwiki.ru/" target="_blank">Рувики</a>.</p>
+      <p>РЎР°Р№С‚ СЂР°Р·СЂР°Р±РѕС‚Р°Р» <strong>РџР°РІР»РѕРІ РђРЅРґСЂРµР№ Р­РґСѓР°СЂРґРѕРІРёС‡</strong></p>
+      <p>РЈС‡РµРЅРёРє С†РµРЅС‚СЂР° РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅРѕРіРѕ РѕР±СЂР°Р·РѕРІР°РЅРёСЏ В«РЎРѕР»РЅРµС‡РЅС‹Р№ РіРѕСЂРѕРґВ»</p>
+      <p class="sources">РЈС‡РµР±РЅС‹Р№ РїСЂРѕРµРєС‚. РСЃС‚РѕС‡РЅРёРєРё: <a href="https://www.roscosmos.ru/" target="_blank">Р РѕСЃРєРѕСЃРјРѕСЃ</a> Рё <a href="https://ru.ruwiki.ru/" target="_blank">Р СѓРІРёРєРё</a>.</p>
     </div>
   </footer>
 

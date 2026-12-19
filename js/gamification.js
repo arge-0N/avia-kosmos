@@ -37,10 +37,10 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 document.addEventListener('DOMContentLoaded', () => {
     if (window.location.pathname.includes('games.html')) {
-        let unlocked = JSON.parse(localStorage.getItem('unlocked_achievements')) || [];
-        if (!unlocked.includes('games_visited')) {
-            unlocked.push('games_visited');
-            localStorage.setItem('unlocked_achievements', JSON.stringify(unlocked));
+        let unlocked = JSON.parse(localStorage.getItem('achievements')) || [];
+        if (!unlocked.includes('first_step')) {
+            unlocked.push('first_step');
+            localStorage.setItem('achievements', JSON.stringify(unlocked));
             console.log('Достижение "В игровой зоне" получено!');
             if (window.mascotSpeak) window.mascotSpeak("Ура! Ты зашел в игровую зону! Достижение получено! 🎮");
         }
