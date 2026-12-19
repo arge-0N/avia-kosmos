@@ -1,4 +1,4 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&family=Russo+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&family=Russo+One&display=swap');
 
 :root {
   --text-main: #ffffff;
@@ -21,7 +21,7 @@ img { max-width: 100%; height: auto; }
 a { text-decoration: none; }
 
 /* =========================================
-   РЁРђРџРљРђ РЎРђР™РўРђ
+   ШАПКА САЙТА
    ========================================= */
 header {
   display: flex; justify-content: space-between; align-items: center;
@@ -51,7 +51,7 @@ nav a:hover, .dropbtn:hover, nav a.active {
 .dropdown-content a:hover { background: rgba(255, 123, 0, 0.15); color: var(--primary); }
 
 /* =========================================
-   РћРЎРќРћР’РќРћР™ РљРћРќРўР•РќРў
+   ОСНОВНОЙ КОНТЕНТ
    ========================================= */
 main { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
 
@@ -59,7 +59,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
 .section-title::after { content: ''; flex-grow: 1; height: 3px; background: linear-gradient(90deg, var(--primary), transparent); border-radius: 2px; margin-left: 15px; }
 
 /* =========================================
-   Р“Р›РђР’РќР«Р™ Р­РљР РђРќ (РЎРўРђР‘РР›Р¬РќР«Р™)
+   ГЛАВНЫЙ ЭКРАН (СТАБИЛЬНЫЙ)
    ========================================= */
 .hero { display: flex !important; align-items: flex-start !important; justify-content: space-between !important; gap: 40px !important; padding-top: 40px !important; }
 .hero-text { flex: 1 !important; max-width: 600px !important; display: flex !important; flex-direction: column !important; align-items: flex-start !important; overflow: visible !important; position: relative !important; }
@@ -76,13 +76,13 @@ main { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
 
 .hero-image { flex: 0 0 45% !important; display: flex !important; justify-content: flex-end !important; }
 
-/* Р¤РРќРђР›Р¬РќРђРЇ Р¤РРљРЎРђР¦РРЇ (TRANSFORM) */
+/* ФИНАЛЬНАЯ ФИКСАЦИЯ (TRANSFORM) */
 .hero-logo-container { width: 257px !important; height: 257px !important; transform: translate(-225px, -117px) !important; position: relative !important; z-index: 10 !important; margin: 0 !important; }
 .hero-image img { width: 500px !important; max-width: none !important; transform: translate(0px, 0px) !important; position: relative !important; }
 .hero-text .badge, .hero-text h1, .hero-text p, .hero-text .hero-buttons { position: relative !important; transform: translateY(-160px) !important; z-index: 20 !important; }
 
 /* =========================================
-   Р›Р•РќРўРђ Р’Р Р•РњР•РќР Р РљРђР РўРћР§РљР
+   ЛЕНТА ВРЕМЕНИ И КАРТОЧКИ
    ========================================= */
 .timeline-wrapper { overflow-x: auto; padding-bottom: 20px; scrollbar-width: thin; scrollbar-color: var(--primary) transparent; }
 .timeline { display: flex; gap: 20px; min-width: max-content; }
@@ -99,7 +99,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
 .all-heroes-wrapper { display: flex; justify-content: center; margin: 40px 0 60px; }
 
 /* =========================================
-   РЎРЎР«Р›РљР (Р‘Р•Р— Р¤РРћР›Р•РўРћР’РћР“Рћ)
+   ССЫЛКИ (БЕЗ ФИОЛЕТОВОГО)
    ========================================= */
 
 main a:hover { color: var(--accent) !important; text-shadow: 0 0 10px rgba(255, 214, 10, 0.6) !important; }
@@ -107,7 +107,7 @@ article.card a, .card a, .heroes-grid a, .cards-grid a, a.card-link, a.card-link
 article.card a:hover, .card a:hover, .heroes-grid a:hover, .cards-grid a:hover, a.card-link:hover { color: var(--accent) !important; transform: translateX(5px) !important; }
 
 /* =========================================
-   РџРћРРЎРљ Р РљРќРћРџРљРђ "Р’РЎР• РЎРћР‘Р«РўРРЇ"
+   ПОИСК И КНОПКА "ВСЕ СОБЫТИЯ"
    ========================================= */
 #searchContainer { position: relative !important; display: inline-flex !important; align-items: center !important; }
 #searchInput { background: rgba(255, 255, 255, 0.1) !important; border: 2px solid var(--secondary) !important; color: #fff !important; border-radius: 20px !important; padding: 8px 16px !important; outline: none !important; width: 250px !important; transition: all 0.3s !important; }
@@ -134,7 +134,7 @@ details[open] summary::after { transform: rotate(45deg) !important; }
 details p, details div { margin-top: 15px !important; color: var(--text-muted) !important; font-size: 1.05rem !important; line-height: 1.6 !important; border-top: 1px solid rgba(255,255,255,0.1) !important; padding-top: 15px !important; }
 
 /* =========================================
-   Р’Р«РџРђР”РђР®Р©Р•Р• РњР•РќР® (Р¤РРљРЎРђР¦РРЇ)
+   ВЫПАДАЮЩЕЕ МЕНЮ (ФИКСАЦИЯ)
    ========================================= */
 .dropdown-content.show { display: block !important; }
 .dropdown { position: relative; padding-bottom: 15px; margin-bottom: -15px; }
@@ -144,12 +144,12 @@ details p, details div { margin-top: 15px !important; color: var(--text-muted) !
 .dropdown-content a:hover { background: rgba(255, 123, 0, 0.15); color: var(--primary); padding-left: 25px; }
 
 /* =========================================
-   РР“Р РћР’РћР™ РҐРћР›РЎРў
+   ИГРОВОЙ ХОЛСТ
    ========================================= */
 main canvas:not(#star-canvas) { display: block !important; background-color: #020617 !important; border: 2px solid var(--secondary) !important; border-radius: 20px !important; box-shadow: 0 0 30px rgba(0, 210, 255, 0.4) !important; margin: 20px auto !important; max-width: 100% !important; position: relative !important; }
 
 /* =========================================
-   РўРћР§Р•Р§РќР«Р™ Р¤РРљРЎ Р¤РћРќРђ
+   ТОЧЕЧНЫЙ ФИКС ФОНА
    ========================================= */
 body { background-color: #050814 !important; background-image: radial-gradient(circle at 10% 20%, rgba(0, 210, 255, 0.15) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(255, 123, 0, 0.15) 0%, transparent 40%), radial-gradient(circle at 50% 50%, rgba(30, 41, 59, 0.8) 0%, transparent 100%), linear-gradient(135deg, #020617, #0f172a, #1e1b4b) !important; background-attachment: fixed !important; background-size: cover !important; min-height: 100vh !important; margin: 0 !important; }
 #star-canvas { position: fixed !important; top: 0 !important; left: 0 !important; width: 100vw !important; height: 100vh !important; z-index: -1 !important; pointer-events: none !important; display: block !important; }
@@ -176,7 +176,7 @@ footer { text-align: center; padding: 40px 20px; border-top: 1px solid var(--gla
 }
 
 /* =========================================
-   Р“Р›РћР‘РђР›Р¬РќР«Р• РРЎРџР РђР’Р›Р•РќРРЇ Р”РР—РђР™РќРђ
+   ГЛОБАЛЬНЫЕ ИСПРАВЛЕНИЯ ДИЗАЙНА
    ========================================= */
 body, p, li, span, input, textarea, button, .card p, .timeline-item p {
   font-family: 'Nunito', system-ui, sans-serif;
@@ -196,7 +196,7 @@ p, li, .card p, .timeline-item p, .author-credit p, .info-content p, .start-hint
   line-height: 1.7;
 }
 
-/* РЎРЎР«Р›РљР Р РљРќРћРџРљР */
+/* ССЫЛКИ И КНОПКИ */
 a, a:link, a:visited, a:active, .card-link {
   color: var(--secondary) !important;
   text-decoration: none !important;
@@ -208,15 +208,15 @@ a:hover, .card-link:hover {
 
 
 
-/* Р¤РРљРЎ РЎРўР РђРќРР¦Р« РўР•РҐРќРРљР (РЈР‘РР РђР•Рњ Р§Р•Р РќР«Р™ РўР•РљРЎРў) */
+/* ФИКС СТРАНИЦЫ ТЕХНИКИ (УБИРАЕМ ЧЕРНЫЙ ТЕКСТ) */
 .tab-btn { color: #ffffff !important; }
 .tab-btn.active { color: #050814 !important; }
 .info-content h2 { color: var(--accent) !important; }
 .info-content .fun-fact { color: #ffffff !important; }
 
-/* РњРћР‘РР›Р¬РќРђРЇ Р’Р•Р РЎРРЇ (РРЎРџР РђР’Р›РЇР•Рњ РЎР”Р’РР“Р Р“Р›РђР’РќРћР™) */
+/* МОБИЛЬНАЯ ВЕРСИЯ (ИСПРАВЛЯЕМ СДВИГИ ГЛАВНОЙ) */
 @media (max-width: 900px) {
-  /* РћС‚РјРµРЅСЏРµРј СЃРґРІРёРіРё, С‡С‚РѕР±С‹ РЅРёС‡РµРіРѕ РЅРµ СѓР»РµС‚Р°Р»Рѕ Р·Р° СЌРєСЂР°РЅ */
+  /* Отменяем сдвиги, чтобы ничего не улетало за экран */
   .hero-logo-container { transform: none !important; margin: 0 auto 20px auto !important; }
   .hero-text .badge, .hero-text h1, .hero-text p, .hero-text .hero-buttons { 
     transform: none !important; 
@@ -225,7 +225,7 @@ a:hover, .card-link:hover {
   .hero-text { align-items: center !important; margin-bottom: 0 !important; }
   .hero-image img { transform: none !important; margin: 0 auto !important; max-width: 300px !important; }
   
-  /* РџРѕРёСЃРє Рё РјРµРЅСЋ РЅР° С‚РµР»РµС„РѕРЅРµ */
+  /* Поиск и меню на телефоне */
   #searchContainer { width: 100% !important; margin-bottom: 15px !important; }
   #searchInput { width: 100% !important; }
   nav { flex-direction: column !important; width: 100% !important; }
@@ -234,7 +234,7 @@ a:hover, .card-link:hover {
   .dropdown-content { position: static !important; width: 100% !important; box-shadow: none !important; margin-top: 5px !important; }
 }
 /* =========================================
-   РРЎРџР РђР’Р›Р•РќРР• Р¦Р’Р•РўРђ РўР•РљРЎРўРђ РќРђ РљРќРћРџРљРђРҐ (Р‘Р•Р›Р«Р™)
+   ИСПРАВЛЕНИЕ ЦВЕТА ТЕКСТА НА КНОПКАХ (БЕЛЫЙ)
    ========================================= */
 .btn, 
 .btn-primary, 
@@ -246,7 +246,7 @@ a:hover, .card-link:hover {
 .btn-outline,
 .btn-outline:link,
 .btn-outline:visited {
-  color: #ffffff !important; /* РџСЂРёРЅСѓРґРёС‚РµР»СЊРЅРѕ Р±РµР»С‹Р№ С‚РµРєСЃС‚ */
+  color: #ffffff !important; /* Принудительно белый текст */
   text-decoration: none !important;
 }
 
@@ -255,9 +255,9 @@ a:hover, .card-link:hover {
 
 
 /* =========================================
-   РР”Р•РђР›Р¬РќР«Р™ РљРћРќРўР РђРЎРў РљРќРћРџРћРљ
+   ИДЕАЛЬНЫЙ КОНТРАСТ КНОПОК
    ========================================= */
-/* РћСЂР°РЅР¶РµРІР°СЏ РєРЅРѕРїРєР° (РќР°С‡Р°С‚СЊ РїСѓС‚РµС€РµСЃС‚РІРёРµ) - Р‘Р•Р›Р«Р™ С‚РµРєСЃС‚ */
+/* Оранжевая кнопка (Начать путешествие) - БЕЛЫЙ текст */
 main a.btn-primary, 
 main a.btn-primary:link, 
 main a.btn-primary:visited {
@@ -267,7 +267,7 @@ main a.btn-primary:visited {
   border: none !important;
 }
 
-/* Р‘РёСЂСЋР·РѕРІР°СЏ РєРЅРѕРїРєР° (Р’ РёРіСЂС‹) - РўР•РњРќРћ-РЎРРќРР™ С‚РµРєСЃС‚ РґР»СЏ РєРѕРЅС‚СЂР°СЃС‚Р° */
+/* Бирюзовая кнопка (В игры) - ТЕМНО-СИНИЙ текст для контраста */
 main a.btn-secondary, 
 main a.btn-secondary:link, 
 main a.btn-secondary:visited {
@@ -277,7 +277,7 @@ main a.btn-secondary:visited {
   text-shadow: none !important;
 }
 
-/* РљРЅРѕРїРєР° СЃ РїСЂРѕР·СЂР°С‡РЅС‹Рј С„РѕРЅРѕРј (Р’СЃРµ РіРµСЂРѕРё) - Р‘Р•Р›Р«Р™ С‚РµРєСЃС‚ */
+/* Кнопка с прозрачным фоном (Все герои) - БЕЛЫЙ текст */
 main a.btn-outline, 
 main a.btn-outline:link, 
 main a.btn-outline:visited {
@@ -286,7 +286,7 @@ main a.btn-outline:visited {
   border: 2px solid #ffffff !important;
 }
 /* =========================================
-   РР”Р•РђР›Р¬РќР«Р™ Р¦Р’Р•Рў РўР•РљРЎРўРђ Р”Р›РЇ РЎРЎР«Р›РћРљ Р РљРќРћРџРћРљ
+   ИДЕАЛЬНЫЙ ЦВЕТ ТЕКСТА ДЛЯ ССЫЛОК И КНОПОК
    ========================================= */
 /* РћР±С‹С‡РЅС‹Рµ СЃСЃС‹Р»РєРё (С‚РµРєСЃС‚ РІ СЃС‚Р°С‚СЊСЏС…, РєР°СЂС‚РѕС‡РєР°С…) - Р±РёСЂСЋР·РѕРІС‹Рµ */
 main a:not(.btn), 
@@ -299,10 +299,10 @@ main a:not(.btn):visited,
 }
 main a:not(.btn):hover,
 .card-link:hover {
-  color: #ffd60a !important; /* Р–РµР»С‚С‹Рµ РїСЂРё РЅР°РІРµРґРµРЅРёРё */
+  color: #ffd60a !important; /* Желтые при наведении */
 }
 
-/* РћСЂР°РЅР¶РµРІР°СЏ РєРЅРѕРїРєР° (РќР°С‡Р°С‚СЊ РїСѓС‚РµС€РµСЃС‚РІРёРµ) - Р‘Р•Р›Р«Р™ РўР•РљРЎРў */
+/* Оранжевая кнопка (Начать путешествие) - БЕЛЫЙ ТЕКСТ */
 .btn-primary, 
 .btn-primary:link, 
 .btn-primary:visited {
@@ -312,17 +312,17 @@ main a:not(.btn):hover,
   text-shadow: 0 2px 4px rgba(0,0,0,0.5) !important;
 }
 
-/* Р‘РёСЂСЋР·РѕРІР°СЏ РєРЅРѕРїРєР° (Р’ РёРіСЂС‹) - РўР•РњРќРћ-РЎРРќРР™ РўР•РљРЎРў */
+/* Бирюзовая кнопка (В игры) - ТЕМНО-СИНИЙ ТЕКСТ */
 .btn-secondary, 
 .btn-secondary:link, 
 .btn-secondary:visited {
   background: #00d2ff !important;
-  color: #050814 !important; /* РўРµРјРЅС‹Р№ РґР»СЏ РєРѕРЅС‚СЂР°СЃС‚Р° */
+  color: #050814 !important; /* Темный для контраста */
   border: 2px solid #00d2ff !important;
   text-shadow: none !important;
 }
 
-/* РџСЂРѕР·СЂР°С‡РЅР°СЏ РєРЅРѕРїРєР° (Р’СЃРµ РіРµСЂРѕРё) - Р‘Р•Р›Р«Р™ РўР•РљРЎРў */
+/* Прозрачная кнопка (Все герои) - БЕЛЫЙ ТЕКСТ */
 .btn-outline, 
 .btn-outline:link, 
 .btn-outline:visited {
@@ -331,10 +331,10 @@ main a:not(.btn):hover,
   border: 2px solid #ffffff !important;
 }
 /* =========================================
-   РРЎРџР РђР’Р›Р•РќРР• РљРќРћРџРљР В«РџР РРќРЇРўР¬ Р—РђР”РђРќРР•В» Р’ РР“Р Р•
+   ИСПРАВЛЕНИЕ КНОПКИ «ПРИНЯТЬ ЗАДАНИЕ» В ИГРЕ
    ========================================= */
 .overlay-screen .btn {
-  background: linear-gradient(135deg, #ff7b00, #ff4d00) !important; /* РћСЂР°РЅР¶РµРІС‹Р№ РіСЂР°РґРёРµРЅС‚ */
+  background: linear-gradient(135deg, #ff7b00, #ff4d00) !important; /* Оранжевый градиент */
   color: #ffffff !important; /* Р‘РµР»С‹Р№ С‚РµРєСЃС‚ */
   border: none !important;
   padding: 15px 40px !important;
@@ -353,23 +353,23 @@ main a:not(.btn):hover,
   box-shadow: 0 15px 30px rgba(255, 123, 0, 0.6) !important;
 }
 
-/* Р§СѓС‚СЊ РѕС‚РѕРґРІРёРіР°РµРј РёРіСЂСѓ РѕС‚ С€Р°РїРєРё */
+/* Чуть отодвигаем игру от шапки */
 .game-wrapper {
   padding-top: 20px !important;
 }
 /* =========================================
-   Р§РРЎРўР«Р™ РўР•РљРЎРў Р’ РЁРђРџРљР• (Р‘Р•Р— Р РђР—РњР«РўРРЇ Р РўР•РќР•Р™)
+   ЧИСТЫЙ ТЕКСТ В ШАПКЕ (БЕЗ РАЗМЫТИЯ И ТЕНЕЙ)
    ========================================= */
 nav a, 
 .dropbtn, 
 nav a:link, 
 nav a:visited {
-  text-shadow: none !important; /* РЈР±РёСЂР°РµРј Р»СЋР±СѓСЋ РѕР±РІРѕРґРєСѓ */
+  text-shadow: none !important; /* Убираем любую обводку */
   color: #ffffff !important;    /* Р§РёСЃС‚С‹Р№ Р±РµР»С‹Р№ С†РІРµС‚ */
-  font-weight: 600 !important;  /* Р§СѓС‚СЊ Р¶РёСЂРЅРµРµ РґР»СЏ С‡РёС‚Р°РµРјРѕСЃС‚Рё */
+  font-weight: 600 !important;  /* Чуть жирнее для читаемости */
 }
 
-/* РџСЂРё РЅР°РІРµРґРµРЅРёРё РѕСЃС‚Р°РІР»СЏРµРј РєСЂР°СЃРёРІС‹Р№ РѕСЂР°РЅР¶РµРІС‹Р№ С„РѕРЅ */
+/* При наведении оставляем красивый оранжевый фон */
 nav a:hover, 
 .dropbtn:hover, 
 nav a.active {
@@ -377,7 +377,7 @@ nav a.active {
   color: #ffffff !important;
 }
 /* =========================================
-   Р–Р•РЎРўРљРР™ Р”РР—РђР™Рќ Р”Р›РЇ Р’РЎР•РҐ РљРќРћРџРћРљ Р’ РЁРђРџРљР•
+   ЖЕСТКИЙ ДИЗАЙН ДЛЯ ВСЕХ КНОПОК В ШАПКЕ
    ========================================= */
 header nav > a, 
 header nav .dropbtn {
@@ -397,7 +397,7 @@ header nav .dropbtn {
   text-shadow: none !important;
 }
 
-/* Р­С„С„РµРєС‚ РїСЂРё РЅР°РІРµРґРµРЅРёРё */
+/* Эффект при наведении */
 header nav > a:hover, 
 header nav .dropbtn:hover {
   background: var(--primary) !important;
@@ -407,16 +407,16 @@ header nav .dropbtn:hover {
   transform: translateY(-2px) !important;
 }
 
-/* РђРєС‚РёРІРЅР°СЏ РєРЅРѕРїРєР° ("Р“Р»Р°РІРЅР°СЏ") */
+/* Активная кнопка ("Главная") */
 header nav > a.active {
   background: var(--primary) !important;
   border-color: var(--primary) !important;
   box-shadow: 0 0 20px rgba(255, 123, 0, 0.4) !important;
 }
 /* =========================================
-   РљР РђРЎРР’Р«Р• Р—РђР“РћР›РћР’РљР Р”Р›РЇ Р’РќРЈРўР Р•РќРќРРҐ РЎРўР РђРќРР¦ (Р›РР§РќРћРЎРўР Р Рў.Р”.)
+   КРАСИВЫЕ ЗАГОЛОВКИ ДЛЯ ВНУТРЕННИХ СТРАНИЦ (ЛИЧНОСТИ И Т.Д.)
    ========================================= */
-/* РЎРїРµС†РёР°Р»СЊРЅС‹Р№ РєР»Р°СЃСЃ РґР»СЏ С€Р°РїРѕРє РІРЅСѓС‚СЂРµРЅРЅРёС… СЃС‚СЂР°РЅРёС† (РЅРµ С‚СЂРѕРіР°РµС‚ РіР»Р°РІРЅСѓСЋ) */
+/* Специальный класс для шапок внутренних страниц (не трогает главную) */
 .page-header {
   display: flex !important;
   flex-direction: column !important;
@@ -436,14 +436,14 @@ header nav > a.active {
 
 .page-header p {
   font-size: 1.3rem !important;
-  color: var(--accent) !important; /* Р–РµР»С‚С‹Р№ РїРѕРґР·Р°РіРѕР»РѕРІРѕРє */
+  color: var(--accent) !important; /* Желтый подзаголовок */
   font-weight: 600 !important;
   max-width: 800px !important;
   margin: 0 auto !important;
   text-shadow: 0 2px 4px rgba(0,0,0,0.5) !important;
 }
 
-/* РљСЂР°СЃРёРІРѕРµ РѕРїРёСЃР°РЅРёРµ РїРѕРґ Р·Р°РіРѕР»РѕРІРєР°РјРё СЂР°Р·РґРµР»РѕРІ (Р“РµРЅРёРё, СЃРѕР·РґР°РІС€РёРµ...) */
+/* Красивое описание под заголовками разделов (Гении, создавшие...) */
 .section-desc {
   text-align: center !important;
   color: #cbd5e1 !important;
@@ -454,7 +454,7 @@ header nav > a.active {
   margin-bottom: 40px !important;
 }
 
-/* Р¦РµРЅС‚СЂРёСЂСѓРµРј СЃР°РјРё Р·Р°РіРѕР»РѕРІРєРё СЂР°Р·РґРµР»РѕРІ */
+/* Центрируем сами заголовки разделов */
 .section-title {
   text-align: center !important;
   display: block !important;
@@ -467,9 +467,9 @@ header nav > a.active {
   transform: translateX(-50%) !important;
 }
 /* =========================================
-   РљР РђРЎРР’Р«Р• РўР•РљРЎРўРћР’Р«Р• Р‘Р›РћРљР РќРђ Р’РќРЈРўР Р•РќРќРРҐ РЎРўР РђРќРР¦РђРҐ
+   КРАСИВЫЕ ТЕКСТОВЫЕ БЛОКИ НА ВНУТРЕННИХ СТРАНИЦАХ
    ========================================= */
-/* РљРѕРЅС‚РµР№РЅРµСЂ РґР»СЏ СЃС‚СЂР°РЅРёС†С‹ "РџРѕРґРіРѕС‚РѕРІРєР°" */
+/* Контейнер для страницы "Подготовка" */
 .training-container {
   max-width: 900px !important;
   margin: 0 auto !important;
@@ -481,21 +481,21 @@ header nav > a.active {
   box-shadow: 0 10px 40px rgba(0,0,0,0.5) !important;
 }
 
-/* Р—Р°РіРѕР»РѕРІРєРё РІРЅСѓС‚СЂРё Р±Р»РѕРєРѕРІ */
+/* Заголовки внутри блоков */
 .training-container h2 {
   color: var(--accent) !important;
   margin-top: 40px !important;
   border-bottom: 2px solid rgba(255,255,255,0.1) !important;
   padding-bottom: 10px !important;
-  text-align: left !important; /* Р’РЅСѓС‚СЂРё С‚РµРєСЃС‚Р° РѕСЃС‚Р°РІР»СЏРµРј РїРѕ Р»РµРІРѕРјСѓ РєСЂР°СЋ */
+  text-align: left !important; /* Внутри текста оставляем по левому краю */
 }
 
 .training-container p, 
 .training-container li {
-  text-align: left !important; /* РўРµРєСЃС‚ С‡РёС‚Р°РµС‚СЃСЏ Р»СѓС‡С€Рµ СЃР»РµРІР° */
+  text-align: left !important; /* Текст читается лучше слева */
 }
 
-/* РљСЂР°СЃРёРІРѕРµ РІС‹РґРµР»РµРЅРёРµ "Рђ С‚С‹ Р·РЅР°Р»?" */
+/* Красивое выделение "А ты знал?" */
 .highlight-box {
   background: rgba(0, 210, 255, 0.1) !important;
   border-left: 4px solid var(--secondary) !important;
@@ -509,9 +509,9 @@ header nav > a.active {
   color: var(--secondary) !important;
 }
 /* =========================================
-   Р•Р”РРќР«Р™ РЎРўРР›Р¬ Р”Р›РЇ РўР•РљРЎРўРћР’Р«РҐ Р‘Р›РћРљРћР’ (РЎРўРђРўР¬Р, РџРћР”Р“РћРўРћР’РљРђ, Рћ РЎРђР™РўР•)
+   ЕДИНЫЙ СТИЛЬ ДЛЯ ТЕКСТОВЫХ БЛОКОВ (СТАТЬИ, ПОДГОТОВКА, О САЙТЕ)
    ========================================= */
-/* РџСЂРёРјРµРЅСЏРµРј РєСЂР°СЃРёРІС‹Р№ СЃС‚РµРєР»СЏРЅРЅС‹Р№ С„РѕРЅ РєРѕ РІСЃРµРј РѕСЃРЅРѕРІРЅС‹Рј РєРѕРЅС‚РµР№РЅРµСЂР°Рј */
+/* Применяем красивый стеклянный фон ко всем основным контейнерам */
 .training-container, 
 .info-container, 
 article, 
@@ -519,8 +519,8 @@ article,
 .device-container, 
 .builder-section,
 .dictionary-grid details {
-  background: rgba(15, 23, 42, 0.85) !important; /* РџР»РѕС‚РЅС‹Р№ С‚РµРјРЅРѕ-СЃРёРЅРёР№ С„РѕРЅ */
-  border: 1px solid rgba(255, 255, 255, 0.15) !important; /* РўРѕРЅРєР°СЏ СЃРІРµС‚Р»Р°СЏ СЂР°РјРєР° */
+  background: rgba(15, 23, 42, 0.85) !important; /* Плотный темно-синий фон */
+  border: 1px solid rgba(255, 255, 255, 0.15) !important; /* Тонкая светлая рамка */
   border-radius: 20px !important;
   padding: 40px !important;
   box-shadow: 0 10px 40px rgba(0,0,0,0.5) !important;
@@ -529,7 +529,7 @@ article,
   max-width: 900px !important;
 }
 
-/* РўРµРєСЃС‚ РІРЅСѓС‚СЂРё СЌС‚РёС… Р±Р»РѕРєРѕРІ РґРµР»Р°РµРј СЃРІРµС‚Р»С‹Рј Рё С‡РёС‚Р°РµРјС‹Рј */
+/* Текст внутри этих блоков делаем светлым и читаемым */
 .training-container p, 
 .info-container p, 
 article p, 
@@ -541,7 +541,7 @@ article p,
   margin-bottom: 15px !important;
 }
 
-/* РЎРїРёСЃРєРё */
+/* Списки */
 .training-container ul, 
 .info-container ul, 
 article ul {
@@ -556,12 +556,12 @@ article li {
   line-height: 1.6 !important;
 }
 
-/* Р—Р°РіРѕР»РѕРІРєРё РІРЅСѓС‚СЂРё Р±Р»РѕРєРѕРІ */
+/* Заголовки внутри блоков */
 .training-container h2, 
 .info-container h2, 
 article h2,
 .quiz-wrapper h2 {
-  color: #ffd60a !important; /* Р–РµР»С‚С‹Р№ Р°РєС†РµРЅС‚ */
+  color: #ffd60a !important; /* Желтый акцент */
   font-size: 1.8rem !important;
   margin-top: 40px !important;
   margin-bottom: 20px !important;
@@ -570,14 +570,14 @@ article h2,
   text-align: left !important;
 }
 
-/* РЈР±РёСЂР°РµРј РІРµСЂС…РЅРёР№ РѕС‚СЃС‚СѓРї Сѓ РїРµСЂРІРѕРіРѕ Р·Р°РіРѕР»РѕРІРєР° */
+/* Убираем верхний отступ у первого заголовка */
 .training-container h2:first-child,
 .info-container h2:first-child,
 article h2:first-child {
   margin-top: 0 !important;
 }
 
-/* РљСЂР°СЃРёРІРѕРµ РІС‹РґРµР»РµРЅРёРµ "Рђ С‚С‹ Р·РЅР°Р»?" */
+/* Красивое выделение "А ты знал?" */
 .highlight-box, 
 .fun-fact {
   background: rgba(0, 210, 255, 0.1) !important;
@@ -594,16 +594,16 @@ article h2:first-child {
   color: #00d2ff !important;
 }
 /* =========================================
-   РџРћР›РќР«Р™ Р Р•РњРћРќРў Р”РР—РђР™РќРђ РљР’РР—Рђ
+   ПОЛНЫЙ РЕМОНТ ДИЗАЙНА КВИЗА
    ========================================= */
-/* Р—Р°РіРѕР»РѕРІРєРё РєРІРёР·Р° (Р’РѕРїСЂРѕСЃ 1 РёР· 10, РЎРµСЂРёСЏ) */
+/* Заголовки квиза (Вопрос 1 из 10, Серия) */
 .quiz-header div, 
 .header-left div {
   color: #ffffff !important;
   font-weight: bold !important;
 }
 
-/* РљРЅРѕРїРєР° 50/50 */
+/* Кнопка 50/50 */
 .lifeline-btn {
   background: rgba(0, 210, 255, 0.1) !important;
   color: #00d2ff !important;
@@ -619,7 +619,7 @@ article h2:first-child {
   color: #000 !important;
 }
 
-/* РўР°Р№РјРµСЂ */
+/* Таймер */
 .timer-box {
   background: rgba(255, 77, 77, 0.1) !important;
   color: #ff4d4d !important;
@@ -631,7 +631,7 @@ article h2:first-child {
   font-size: 1.3rem !important;
 }
 
-/* Р’РђР РРђРќРўР« РћРўР’Р•РўРћР’ (РљРЅРѕРїРєРё) */
+/* ВАРИАНТЫ ОТВЕТОВ (Кнопки) */
 .option-btn {
   display: block !important;
   width: 100% !important;
@@ -648,34 +648,34 @@ article h2:first-child {
   cursor: pointer !important;
 }
 
-/* РќР°РІРµРґРµРЅРёРµ РЅР° РІР°СЂРёР°РЅС‚ */
+/* Наведение на вариант */
 .option-btn:hover:not(:disabled) {
   border-color: #ffd60a !important;
   background: rgba(255, 214, 10, 0.1) !important;
   transform: translateX(5px) !important;
 }
 
-/* РџСЂР°РІРёР»СЊРЅС‹Р№ РѕС‚РІРµС‚ */
+/* Правильный ответ */
 .option-btn.correct {
   background: rgba(40, 167, 69, 0.2) !important;
   border-color: #28a745 !important;
   color: #4ade80 !important;
 }
 
-/* РќРµРїСЂР°РІРёР»СЊРЅС‹Р№ РѕС‚РІРµС‚ */
+/* Неправильный ответ */
 .option-btn.wrong {
   background: rgba(220, 53, 69, 0.2) !important;
   border-color: #dc3545 !important;
   color: #ff4d4d !important;
 }
 
-/* РЎРєСЂС‹С‚С‹Р№ РІР°СЂРёР°РЅС‚ (РґР»СЏ 50/50) */
+/* Скрытый вариант (для 50/50) */
 .option-btn.hidden-option {
   opacity: 0.2 !important;
   pointer-events: none !important;
 }
 
-/* РўРµРєСЃС‚ РІРѕРїСЂРѕСЃР° */
+/* Текст вопроса */
 .question-text {
   color: #ffffff !important;
   font-size: 1.6rem !important;
@@ -684,7 +684,7 @@ article h2:first-child {
   margin-bottom: 30px !important;
 }
 
-/* Р‘Р»РѕРє СЃ РѕР±СЉСЏСЃРЅРµРЅРёРµРј РїРѕСЃР»Рµ РѕС‚РІРµС‚Р° */
+/* Блок с объяснением после ответа */
 .explanation {
   background: rgba(0, 210, 255, 0.1) !important;
   border-left: 4px solid #00d2ff !important;
@@ -695,12 +695,12 @@ article h2:first-child {
   font-size: 1.1rem !important;
 }
 /* =========================================
-   РЎРўРР›Р Р”Р›РЇ РРќРўР•Р РђРљРўРР’РќРћР“Рћ РћР‘РЈР§Р•РќРРЇ (РџР РћР–Р•РљРўРћР )
+   СТИЛИ ДЛЯ ИНТЕРАКТИВНОГО ОБУЧЕНИЯ (ПРОЖЕКТОР)
    ========================================= */
 .tour-highlight {
   position: relative !important;
   z-index: 99998 !important;
-  box-shadow: 0 0 0 9999px rgba(5, 8, 20, 0.85) !important; /* Р—Р°С‚РµРјРЅСЏРµРј СЌРєСЂР°РЅ */
+  box-shadow: 0 0 0 9999px rgba(5, 8, 20, 0.85) !important; /* Затемняем экран */
   border-radius: 10px !important;
   pointer-events: auto !important;
   animation: tour-pulse 1s infinite alternate !important;
@@ -711,5 +711,5 @@ article h2:first-child {
   100% { outline: 6px solid var(--secondary); outline-offset: 10px; }
 }
 
-/* РњР°СЃРєРѕС‚ РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ РїРѕРІРµСЂС… Р·Р°С‚РµРјРЅРµРЅРёСЏ */
+/* Маскот должен быть поверх затемнения */
 #mascotRoot { z-index: 2147483647 !important; }

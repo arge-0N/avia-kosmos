@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>РљРѕСЃРјРёС‡РµСЃРєРёР№ СЂРµР№СЃ | Р РѕСЃСЃРёР№СЃРєР°СЏ РєРѕСЃРјРѕРЅР°РІС‚РёРєР°</title>
+  <title>Космический рейс | Российская космонавтика</title>
   <link rel="stylesheet" href="../css/style.css">
   <style>
     .game-wrapper { display: flex; flex-direction: column; align-items: center; margin: 10px auto; max-width: 900px; width: 100%; }
@@ -28,64 +28,64 @@
 <body>
   <canvas id="star-canvas"></canvas>
   <header>
-    <a href="../index.html" class="logo">рџљЂ РљРѕСЃРјРѕ-Р“РёРґ</a>
+    <a href="../index.html" class="logo">🚀 Космо-Гид</a>
     <nav>
-      <a href="../index.html">Р“Р»Р°РІРЅР°СЏ</a>
+      <a href="../index.html">Главная</a>
       <div class="dropdown">
-        <button class="dropbtn">РћР±СѓС‡РµРЅРёРµ в–ѕ</button>
+        <button class="dropbtn">Обучение ▾</button>
         <div class="dropdown-content">
-          <a href="timeline.html">Р›РµРЅС‚Р° РІСЂРµРјРµРЅРё</a>
-          <a href="heroes.html">Р›РёС‡РЅРѕСЃС‚Рё</a>
-          <a href="training.html">РџРѕРґРіРѕС‚РѕРІРєР°</a>
-          <a href="map.html">РљР°СЂС‚Р° РіРµСЂРѕРµРІ</a>
-          <a href="dictionary.html">РЎР»РѕРІР°СЂСЊ</a>
+          <a href="timeline.html">Лента времени</a>
+          <a href="heroes.html">Личности</a>
+          <a href="training.html">Подготовка</a>
+          <a href="map.html">Карта героев</a>
+          <a href="dictionary.html">Словарь</a>
         </div>
       </div>
       <div class="dropdown">
-        <button class="dropbtn">РРіСЂС‹ в–ѕ</button>
+        <button class="dropbtn">Игры ▾</button>
         <div class="dropdown-content">
-          <a href="builder.html">РђРІРёР°РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ</a>
-          <a href="rocket.html">РљРѕСЃРјРёС‡РµСЃРєРёР№ СЂРµР№СЃ</a>
-          <a href="quiz.html">РљРІРёР·</a>
-          <a href="achievements.html">Р”РѕСЃС‚РёР¶РµРЅРёСЏ</a>
-          <a href="device.html">РЈСЃС‚СЂРѕР№СЃС‚РІРѕ</a>
+          <a href="builder.html">Авиаконструктор</a>
+          <a href="rocket.html">Космический рейс</a>
+          <a href="quiz.html">Квиз</a>
+          <a href="achievements.html">Достижения</a>
+          <a href="device.html">Устройство</a>
         </div>
       </div>
-      <a href="parents.html">Рћ СЃР°Р№С‚Рµ</a>
+      <a href="parents.html">О сайте</a>
     </nav>
   </header>
   <main>
-    <section class="hero page-header" style="padding: 10px 0 10px;"><h1>РљРѕСЃРјРёС‡РµСЃРєРёР№ СЂРµР№СЃ</h1></section>
+    <section class="hero page-header" style="padding: 10px 0 10px;"><h1>Космический рейс</h1></section>
     <div class="game-wrapper">
       <div class="game-header">
-        <div>Р—РІС‘Р·РґС‹: <span id="score">0</span></div>
-        <div>Р РµРєРѕСЂРґ: <span id="highscore">0</span></div>
+        <div>Звёзды: <span id="score">0</span></div>
+        <div>Рекорд: <span id="highscore">0</span></div>
       </div>
       <div class="canvas-container">
         <canvas id="gameCanvas" width="800" height="600"></canvas>
         <div class="overlay-screen" id="briefingScreen">
-          <h2>Р‘СЂРёС„РёРЅРі РјРёСЃСЃРёРё</h2>
+          <h2>Брифинг миссии</h2>
           <ul>
-            <li>рџљЂ РЈРїСЂР°РІР»СЏР№С‚Рµ СЂР°РєРµС‚РѕР№ РјС‹С€РєРѕР№ РёР»Рё СЃС‚СЂРµР»РєР°РјРё.</li>
-            <li>в­ђ РЎРѕР±РёСЂР°Р№С‚Рµ Р¶С‘Р»С‚С‹Рµ Р·РІС‘Р·РґС‹.</li>
-            <li>в„пёЏ РЈРІРѕСЂР°С‡РёРІР°Р№С‚РµСЃСЊ РѕС‚ РјРµС‚РµРѕСЂРёС‚РѕРІ!</li>
+            <li>🚀 Управляйте ракетой мышкой или стрелками.</li>
+            <li>⭐ Собирайте жёлтые звёзды.</li>
+            <li>☄️ Уворачивайтесь от метеоритов!</li>
           </ul>
-          <button class="btn" onclick="showPreflight()">РџСЂРёРЅСЏС‚СЊ Р·Р°РґР°РЅРёРµ</button>
+          <button class="btn" onclick="showPreflight()">Принять задание</button>
         </div>
         <div class="overlay-screen" id="preflightScreen" style="display: none;">
-          <h2>Р—Р°РїСѓСЃРє СЃРёСЃС‚РµРј</h2>
-          <p>РќР°Р¶РёРјР°Р№С‚Рµ РЅР° <b>РјРёРіР°СЋС‰РёРµ</b> С‚СѓРјР±Р»РµСЂС‹ РїРѕ РїРѕСЂСЏРґРєСѓ!</p>
+          <h2>Запуск систем</h2>
+          <p>Нажимайте на <b>мигающие</b> тумблеры по порядку!</p>
           <div class="timer" id="timer">15.0</div>
           <div class="panel-grid" id="panelGrid"></div>
         </div>
       </div>
-      <div class="controls-hint">РЈРїСЂР°РІР»РµРЅРёРµ: РњС‹С€СЊ / РЎС‚СЂРµР»РєРё</div>
+      <div class="controls-hint">Управление: Мышь / Стрелки</div>
     </div>
   </main>
   <footer>
-    <p>РЈС‡РµР±РЅС‹Р№ РїСЂРѕРµРєС‚. РСЃС‚РѕС‡РЅРёРєРё РёРЅС„РѕСЂРјР°С†РёРё: 
-      <a href="https://www.roscosmos.ru/" target="_blank" rel="noopener noreferrer">Р“РѕСЃРєРѕСЂРїРѕСЂР°С†РёСЏ В«Р РѕСЃРєРѕСЃРјРѕСЃВ»</a> Рё 
-      <a href="https://ru.ruwiki.ru/" target="_blank" rel="noopener noreferrer">Р СѓРІРёРєРё</a>.
+    <p>Учебный проект. Источники информации: 
+      <a href="https://www.roscosmos.ru/" target="_blank" rel="noopener noreferrer">Госкорпорация «Роскосмос»</a> и 
+      <a href="https://ru.ruwiki.ru/" target="_blank" rel="noopener noreferrer">Рувики</a>.
     </p>
   </footer>
   <script src="../js/stars.js"></script>
@@ -139,14 +139,14 @@
         currentStep++;
         if (currentStep >= sequence.length) {
           isPreflightActive = false; clearInterval(timerInterval);
-          timerEl.innerText = "Р“РћРўРћР’Рћ"; timerEl.style.color = "#4ade80";
+          timerEl.innerText = "ГОТОВО"; timerEl.style.color = "#4ade80";
           setTimeout(() => { preflightScreen.style.display = 'none'; startMainGame(); }, 1000);
         } else { highlightCurrentToggle(); }
       } else failPreflight();
     }
     function failPreflight() {
       isPreflightActive = false; clearInterval(timerInterval);
-      timerEl.innerText = "РЎР‘РћР™"; timerEl.style.color = "#ff3333";
+      timerEl.innerText = "СБОЙ"; timerEl.style.color = "#ff3333";
       document.querySelectorAll('.toggle-btn').forEach(b => {
         b.classList.remove('active', 'pressed');
         b.style.background = '#4a1515'; b.style.borderColor = '#6a2d2d';
@@ -219,16 +219,16 @@
       isPlaying = false;
       if (score > highScore) { highScore = score; localStorage.setItem('spaceHighScore', highScore); highscoreEl.innerText = highScore; }
       ctx.fillStyle = 'rgba(0, 0, 0, 0.85)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#ff3333'; ctx.font = 'bold 60px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('РљСЂСѓС€РµРЅРёРµ!', canvas.width/2, canvas.height/2 - 30);
-      ctx.fillStyle = '#e8ecff'; ctx.font = '30px sans-serif'; ctx.fillText(`РЎРѕР±СЂР°РЅРѕ Р·РІС‘Р·Рґ: ${score}`, canvas.width/2, canvas.height/2 + 30);
+      ctx.fillStyle = '#ff3333'; ctx.font = 'bold 60px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Крушение!', canvas.width/2, canvas.height/2 - 30);
+      ctx.fillStyle = '#e8ecff'; ctx.font = '30px sans-serif'; ctx.fillText(`Собрано звёзд: ${score}`, canvas.width/2, canvas.height/2 + 30);
       briefingScreen.style.display = 'flex';
-      briefingScreen.querySelector('h2').innerText = 'РњРёСЃСЃРёСЏ РїСЂРѕРІР°Р»РµРЅР°';
-      briefingScreen.querySelector('ul').innerHTML = `<li>Р’С‹ РІСЂРµР·Р°Р»РёСЃСЊ РІ РјРµС‚РµРѕСЂРёС‚.</li><li>РЎРѕР±СЂР°РЅРѕ Р·РІС‘Р·Рґ: ${score}</li>`;
-      briefingScreen.querySelector('button').innerText = 'РџРѕРІС‚РѕСЂРёС‚СЊ РїРѕР»С‘С‚';
+      briefingScreen.querySelector('h2').innerText = 'Миссия провалена';
+      briefingScreen.querySelector('ul').innerHTML = `<li>Вы врезались в метеорит.</li><li>Собрано звёзд: ${score}</li>`;
+      briefingScreen.querySelector('button').innerText = 'Повторить полёт';
     }
   </script>
   <script src="../js/gamification.js"></script>
-  <button onclick="topFunction()" id="scrollToTopBtn" title="РќР°РІРµСЂС…">в†‘</button>
+  <button onclick="topFunction()" id="scrollToTopBtn" title="Наверх">↑</button>
   <script>
     window.onscroll = function() { scrollFunction() };
     function scrollFunction() {

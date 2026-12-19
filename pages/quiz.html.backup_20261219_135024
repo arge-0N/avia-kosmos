@@ -1,0 +1,450 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>РљРѕСЃРјРёС‡РµСЃРєРёР№ РєРІРёР· | Р РѕСЃСЃРёР№СЃРєР°СЏ Р°РІРёР°С†РёСЏ Рё РєРѕСЃРјРѕСЃ</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .quiz-wrapper { max-width: 700px; margin: 40px auto; background: var(--card-bg); padding: 40px; border-radius: 20px; border: 1px solid var(--border); box-shadow: 0 15px 50px rgba(0,0,0,0.5); position: relative; overflow: hidden; }
+    .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 1.2rem; font-weight: bold; }
+    
+    .header-left { display: flex; align-items: center; gap: 15px; }
+    .timer-box { background: rgba(255, 51, 51, 0.2); color: #ff4d4d; padding: 8px 20px; border-radius: 20px; border: 1px solid #ff4d4d; font-family: monospace; font-size: 1.3rem; transition: color 0.3s; }
+    .streak-box { color: #ff8c00; font-size: 1.2rem; display: none; text-shadow: 0 0 10px rgba(255, 140, 0, 0.5); animation: pulse 1s infinite; }
+    
+    .progress-bar-bg { width: 100%; height: 10px; background: var(--bg-dark); border-radius: 5px; margin-bottom: 30px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 5px; transition: width 0.3s ease; box-shadow: 0 0 10px var(--accent); }
+    
+    .question-text { font-size: 1.6rem; font-weight: 700; margin-bottom: 30px; line-height: 1.4; color: #fff; min-height: 90px; }
+    .options { display: flex; flex-direction: column; gap: 15px; margin-bottom: 20px; }
+    
+    .option-btn { background: var(--bg-dark); color: var(--text); border: 2px solid var(--border); padding: 18px 24px; border-radius: 12px; font-size: 1.2rem; text-align: left; cursor: pointer; transition: all 0.2s; font-weight: 500; display: flex; justify-content: space-between; }
+    .option-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(255, 183, 3, 0.1); transform: translateX(5px); }
+    .option-btn:disabled { cursor: not-allowed; opacity: 0.6; }
+    .option-btn.correct { background: #1b4332; border-color: #2d6a4f; color: #95d5b2; opacity: 1; }
+    .option-btn.wrong { background: #4a1515; border-color: #6a2d2d; color: #f8adad; opacity: 1; }
+    .option-btn.hidden-option { opacity: 0.1; pointer-events: none; }
+    
+    .explanation { background: rgba(255, 183, 3, 0.1); border-left: 4px solid var(--accent); padding: 20px; border-radius: 8px; font-size: 1.1rem; color: var(--text); display: none; animation: fadeIn 0.4s ease; }
+    
+    .lifeline-btn { background: var(--bg-dark); color: var(--cyan); border: 2px solid var(--cyan); border-radius: 20px; padding: 8px 16px; font-weight: bold; cursor: pointer; transition: all 0.3s; font-family: 'Montserrat', sans-serif; }
+    .lifeline-btn:hover:not(:disabled) { background: var(--cyan); color: var(--bg-dark); box-shadow: 0 0 15px var(--cyan); }
+    .lifeline-btn:disabled { opacity: 0.3; cursor: not-allowed; border-color: gray; color: gray; }
+
+    .result-screen { display: none; text-align: center; animation: fadeIn 0.5s ease; position: relative; z-index: 2; }
+    .result-screen h2 { font-size: 2.5rem; color: var(--accent); margin-top: 0; }
+    .result-rank { font-size: 1.8rem; color: #fff; margin-bottom: 15px; font-weight: bold; text-shadow: 0 0 15px rgba(255,255,255,0.5); }
+    .result-score { font-size: 1.3rem; margin-bottom: 15px; color: var(--text-muted); }
+    .result-highscore { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 30px; }
+    
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+    #confetti-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+  </style>
+  <style>
+    /* Р–Р•РЎРўРљРР™ Р¤РРљРЎ Р”Р›РЇ РЎРўР РђРќРР¦Р« РљР’РР—Рђ */
+    .option-btn, .option-btn:link, .option-btn:visited {
+      color: #ffffff !important;
+      background: rgba(15, 23, 42, 0.8) !important;
+      border: 2px solid rgba(255, 255, 255, 0.2) !important;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: #ffd60a !important;
+      background: rgba(255, 214, 10, 0.1) !important;
+      color: #ffffff !important;
+    }
+    .question-text {
+      color: #ffffff !important;
+    }
+    .quiz-header div {
+      color: #ffffff !important;
+    }
+    .quiz-header .timer-box {
+      color: #ff4d4d !important;
+      border-color: #ff4d4d !important;
+    }
+    .lifeline-btn {
+      color: #00d2ff !important;
+      border-color: #00d2ff !important;
+    }
+    .explanation {
+      color: #ffffff !important;
+    }
+    .result-screen h2, .result-rank, .result-score {
+      color: #ffffff !important;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="star-canvas"></canvas>
+  <header>
+    <a href="../index.html" class="logo">рџљЂ РљРѕСЃРјРѕ-Р“РёРґ</a>
+    <nav>
+      <a href="../index.html">Р“Р»Р°РІРЅР°СЏ</a>
+      <div class="dropdown">
+        <button class="dropbtn">РћР±СѓС‡РµРЅРёРµ в–ѕ</button>
+        <div class="dropdown-content">
+          <a href="timeline.html">Р›РµРЅС‚Р° РІСЂРµРјРµРЅРё</a>
+          <a href="heroes.html">Р›РёС‡РЅРѕСЃС‚Рё</a>
+          <a href="training.html">РџРѕРґРіРѕС‚РѕРІРєР°</a>
+          <a href="map.html">РљР°СЂС‚Р° РіРµСЂРѕРµРІ</a>
+          <a href="dictionary.html">РЎР»РѕРІР°СЂСЊ</a>
+        </div>
+      </div>
+      <div class="dropdown">
+        <button class="dropbtn">РРіСЂС‹ в–ѕ</button>
+        <div class="dropdown-content">
+          <a href="builder.html">РђРІРёР°РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ</a>
+          <a href="rocket.html">РљРѕСЃРјРёС‡РµСЃРєРёР№ СЂРµР№СЃ</a>
+          <a href="quiz.html">РљРІРёР·</a>
+          <a href="achievements.html">Р”РѕСЃС‚РёР¶РµРЅРёСЏ</a>
+          <a href="device.html">РЈСЃС‚СЂРѕР№СЃС‚РІРѕ</a>
+        </div>
+      </div>
+      <a href="parents.html">Рћ СЃР°Р№С‚Рµ</a>
+    </nav>
+  </header>
+  <main>
+    <div class="quiz-wrapper" id="quizBox">
+      <div class="quiz-header">
+        <div class="header-left">
+          <div id="questionCounter">Р’РѕРїСЂРѕСЃ 1 РёР· 10</div>
+          <div class="streak-box" id="streakDisplay">рџ”Ґ РЎРµСЂРёСЏ: 0</div>
+        </div>
+        <div style="display: flex; gap: 15px; align-items: center;">
+          <button class="lifeline-btn" id="lifelineBtn" onclick="useFiftyFifty()" title="РЈР±СЂР°С‚СЊ 2 РЅРµРїСЂР°РІРёР»СЊРЅС‹С… РѕС‚РІРµС‚Р°">50/50</button>
+          <div class="timer-box" id="timerDisplay">15</div>
+        </div>
+      </div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+      <div class="question-text" id="questionText">Р—Р°РіСЂСѓР·РєР° РІРѕРїСЂРѕСЃР°...</div>
+      <div class="options" id="optionsBox"></div>
+      <div class="explanation" id="explanationBox"></div>
+    </div>
+
+    <div class="quiz-wrapper result-screen" id="resultBox">
+      <canvas id="confetti-canvas"></canvas>
+      <h2>РљРІРёР· Р·Р°РІРµСЂС€С‘РЅ!</h2>
+      <div class="result-rank" id="resultRank">Р—РІР°РЅРёРµ</div>
+      <div class="result-score" id="finalScore">РўРІРѕР№ СЂРµР·СѓР»СЊС‚Р°С‚: 0 РёР· 10</div>
+      <div class="result-highscore" id="highScore">Р РµРєРѕСЂРґ: 0</div>
+      <p id="resultMessage" style="font-size: 1.3rem; margin-bottom: 30px;"></p>
+      <button class="btn" onclick="restartQuiz()">РџСЂРѕР№С‚Рё Р·Р°РЅРѕРІРѕ</button>
+    </div>
+  </main>
+  <footer>
+    <p>РЈС‡РµР±РЅС‹Р№ РїСЂРѕРµРєС‚. РСЃС‚РѕС‡РЅРёРєРё РёРЅС„РѕСЂРјР°С†РёРё: 
+      <a href="https://www.roscosmos.ru/" target="_blank" rel="noopener noreferrer">Р“РѕСЃРєРѕСЂРїРѕСЂР°С†РёСЏ В«Р РѕСЃРєРѕСЃРјРѕСЃВ»</a> Рё 
+      <a href="https://ru.ruwiki.ru/" target="_blank" rel="noopener noreferrer">Р СѓРІРёРєРё</a>.
+    </p>
+  </footer>
+  <script src="../js/stars.js"></script>
+  <script>
+    // --- Р—Р’РЈРљРћР’Р«Р• Р­Р¤Р¤Р•РљРўР« ---
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTone(freq, type, duration) {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+    function playCorrect() { playTone(800, 'sine', 0.15); setTimeout(() => playTone(1200, 'sine', 0.2), 100); }
+    function playWrong() { playTone(150, 'sawtooth', 0.3); }
+
+    // --- Р‘РђР—Рђ Р’РћРџР РћРЎРћР’ (35 С€С‚СѓРє, С‚РµРїРµСЂСЊ РїРѕ 4 РІР°СЂРёР°РЅС‚Р°) ---
+    const allQuestions = [
+      // РђРІРёР°С†РёСЏ
+      { q: "РљС‚Рѕ РїРµСЂРІС‹Рј РІ РјРёСЂРµ СЃРѕР·РґР°Р» РјРЅРѕРіРѕРјРѕС‚РѕСЂРЅС‹Р№ СЃР°РјРѕР»С‘С‚ В«Р СѓСЃСЃРєРёР№ РІРёС‚СЏР·СЊВ»?", o: ["РђРЅРґСЂРµР№ РўСѓРїРѕР»РµРІ", "РРіРѕСЂСЊ РЎРёРєРѕСЂСЃРєРёР№", "РЎРµСЂРіРµР№ РљРѕСЂРѕР»С‘РІ", "РџР°РІРµР» РЎСѓС…РѕР№"], a: 1, e: "РРіРѕСЂСЊ РЎРёРєРѕСЂСЃРєРёР№ СЃРѕР·РґР°Р» В«Р СѓСЃСЃРєРёР№ РІРёС‚СЏР·СЊВ» РІ 1913 РіРѕРґСѓ." },
+      { q: "РљС‚Рѕ РїРµСЂРІС‹Рј РІС‹РїРѕР»РЅРёР» В«РјРµСЂС‚РІСѓСЋ РїРµС‚Р»СЋВ» РІ 1913 РіРѕРґСѓ?", o: ["РџС‘С‚СЂ РќРµСЃС‚РµСЂРѕРІ", "Р’Р°Р»РµСЂРёР№ Р§РєР°Р»РѕРІ", "РРІР°РЅ РљРѕР¶РµРґСѓР±", "РђР»РµРєСЃР°РЅРґСЂ РџРѕРєСЂС‹С€РєРёРЅ"], a: 0, e: "РџС‘С‚СЂ РќРµСЃС‚РµСЂРѕРІ РІС‹РїРѕР»РЅРёР» Р·Р°РјРєРЅСѓС‚СѓСЋ РїРµС‚Р»СЋ РІ РІРµСЂС‚РёРєР°Р»СЊРЅРѕР№ РїР»РѕСЃРєРѕСЃС‚Рё." },
+      { q: "РљР°РєРѕР№ Р»РµС‚С‡РёРє-Р°СЃ СЃС‡РёС‚Р°РµС‚СЃСЏ СЃР°РјС‹Рј СЂРµР·СѓР»СЊС‚Р°С‚РёРІРЅС‹Рј РІ Р°РІРёР°С†РёРё Р°РЅС‚РёРіРёС‚Р»РµСЂРѕРІСЃРєРѕР№ РєРѕР°Р»РёС†РёРё?", o: ["РђР»РµРєСЃР°РЅРґСЂ РџРѕРєСЂС‹С€РєРёРЅ", "РРІР°РЅ РљРѕР¶РµРґСѓР±", "РђРјРµС‚-С…Р°РЅ РЎСѓР»С‚Р°РЅ", "РњР°СЂРёРЅР° РџРѕРїРѕРІРёС‡"], a: 1, e: "РРІР°РЅ РљРѕР¶РµРґСѓР± РѕС„РёС†РёР°Р»СЊРЅРѕ СЃР±РёР» 64 СЃР°РјРѕР»РµС‚Р° РїСЂРѕС‚РёРІРЅРёРєР°." },
+      { q: "РљС‚Рѕ РєРѕРјР°РЅРґРѕРІР°Р» СЌРєРёРїР°Р¶РµРј, СЃРѕРІРµСЂС€РёРІС€РёРј РїРµСЂРІС‹Р№ Р±РµСЃРїРѕСЃР°РґРѕС‡РЅС‹Р№ РїРµСЂРµР»С‘С‚ РёР· РњРѕСЃРєРІС‹ РІ РЎРЁРђ С‡РµСЂРµР· РЎРµРІРµСЂРЅС‹Р№ РїРѕР»СЋСЃ?", o: ["РњРёС…Р°РёР» Р“СЂРѕРјРѕРІ", "Р’Р°Р»РµСЂРёР№ Р§РєР°Р»РѕРІ", "Р’Р»Р°РґРёРјРёСЂ РљРѕРєРєРёРЅР°РєРё", "РџС‘С‚СЂ РќРµСЃС‚РµСЂРѕРІ"], a: 1, e: "Р­РєРёРїР°Р¶ Р’Р°Р»РµСЂРёСЏ Р§РєР°Р»РѕРІР° СЃРѕРІРµСЂС€РёР» СЌС‚РѕС‚ РїРµСЂРµР»С‘С‚ РІ 1937 РіРѕРґСѓ." },
+      { q: "РљС‚Рѕ СЃРѕР·РґР°Р» Р·РЅР°РјРµРЅРёС‚С‹Рµ СЃР°РјРѕР»С‘С‚С‹ РјР°СЂРєРё В«РўСѓВ»?", o: ["РђРЅРґСЂРµР№ РўСѓРїРѕР»РµРІ", "РЎРµСЂРіРµР№ РљРѕСЂРѕР»С‘РІ", "РџР°РІРµР» РЎСѓС…РѕР№", "РРіРѕСЂСЊ РЎРёРєРѕСЂСЃРєРёР№"], a: 0, e: "РђРЅРґСЂРµР№ РўСѓРїРѕР»РµРІ СЃРѕР·РґР°Р» Р±РѕР»РµРµ 100 С‚РёРїРѕРІ СЃР°РјРѕР»С‘С‚РѕРІ, РІРєР»СЋС‡Р°СЏ РўСѓ-144." },
+      { q: "РљР°Рє РЅР°Р·С‹РІР°РµС‚СЃСЏ РЅРѕРІРµР№С€РёР№ СЂРѕСЃСЃРёР№СЃРєРёР№ РїР°СЃСЃР°Р¶РёСЂСЃРєРёР№ СЃР°РјРѕР»С‘С‚, СЃРѕР·РґР°РЅРЅС‹Р№ РІ XXI РІРµРєРµ?", o: ["РњРЎ-21", "РўСѓ-144", "РР»-96", "РЎСѓ-57"], a: 0, e: "РњРЎ-21 (РњР°РіРёСЃС‚СЂР°Р»СЊРЅС‹Р№ СЃР°РјРѕР»С‘С‚ XXI РІРµРєР°) вЂ” РЅРѕРІРµР№С€Р°СЏ СЂР°Р·СЂР°Р±РѕС‚РєР°." },
+      { q: "РљС‚Рѕ РїРµСЂРІС‹Рј РІ РЎРЎРЎР  РїРѕРґРЅСЏР» РІ РІРѕР·РґСѓС… СЂРµР°РєС‚РёРІРЅС‹Р№ РёСЃС‚СЂРµР±РёС‚РµР»СЊ Р‘Р-1?", o: ["Р“СЂРёРіРѕСЂРёР№ Р‘Р°С…С‡РёРІР°РЅРґР¶Рё", "РђРЅРґСЂРµР№ РўСѓРїРѕР»РµРІ", "РџР°РІРµР» РЎСѓС…РѕР№", "Р’Р°Р»РµСЂРёР№ Р§РєР°Р»РѕРІ"], a: 0, e: "Р“СЂРёРіРѕСЂРёР№ Р‘Р°С…С‡РёРІР°РЅРґР¶Рё РїРѕРґРЅСЏР» Р‘Р-1 РІ РІРѕР·РґСѓС… РІ 1942 РіРѕРґСѓ." },
+      { q: "РљРѕРіРѕ РЅР°Р·С‹РІР°Р»Рё В«РњР°РґР°Рј РњРёР“В»?", o: ["Р’Р°Р»РµРЅС‚РёРЅР° Р“СЂРёР·РѕРґСѓР±РѕРІР°", "РњР°СЂРёРЅР° РџРѕРїРѕРІРёС‡", "РЎРІРµС‚Р»Р°РЅР° РЎР°РІРёС†РєР°СЏ", "Р•Р»РµРЅР° РЎРµСЂРѕРІР°"], a: 1, e: "РњР°СЂРёРЅР° РџРѕРїРѕРІРёС‡ вЂ” Р»РµРіРµРЅРґР°СЂРЅР°СЏ Р»С‘С‚С‡РёС†Р°-РёСЃРїС‹С‚Р°С‚РµР»СЊ, СѓСЃС‚Р°РЅРѕРІРёРІС€Р°СЏ 102 СЂРµРєРѕСЂРґР°." },
+      { q: "РљС‚Рѕ РёР· Р»РµС‚С‡РёРєРѕРІ СѓСЃС‚Р°РЅРѕРІРёР» 20 РјРёСЂРѕРІС‹С… Р°РІРёР°С†РёРѕРЅРЅС‹С… СЂРµРєРѕСЂРґРѕРІ?", o: ["Р’Р»Р°РґРёРјРёСЂ РљРѕРєРєРёРЅР°РєРё", "РњРёС…Р°РёР» Р“СЂРѕРјРѕРІ", "Р’Р°Р»РµСЂРёР№ Р§РєР°Р»РѕРІ", "РђРјРµС‚-С…Р°РЅ РЎСѓР»С‚Р°РЅ"], a: 0, e: "Р’Р»Р°РґРёРјРёСЂ РљРѕРєРєРёРЅР°РєРё СѓСЃС‚Р°РЅРѕРІРёР» 20 РјРёСЂРѕРІС‹С… СЂРµРєРѕСЂРґРѕРІ." },
+      { q: "РљС‚Рѕ РїРµСЂРІС‹Р№ РІ Р РѕСЃСЃРёРё РїРѕСЃС‚СЂРѕРёР» Р»РµС‚Р°С‚РµР»СЊРЅС‹Р№ Р°РїРїР°СЂР°С‚, РїРѕС…РѕР¶РёР№ РЅР° СЃРѕРІСЂРµРјРµРЅРЅС‹Р№ СЃР°РјРѕР»С‘С‚?", o: ["РђР»РµРєСЃР°РЅРґСЂ РњРѕР¶Р°Р№СЃРєРёР№", "РРіРѕСЂСЊ РЎРёРєРѕСЂСЃРєРёР№", "РџС‘С‚СЂ РќРµСЃС‚РµСЂРѕРІ", "РќРёРєРѕР»Р°Р№ Р–СѓРєРѕРІСЃРєРёР№"], a: 0, e: "РђР»РµРєСЃР°РЅРґСЂ РњРѕР¶Р°Р№СЃРєРёР№ РїРѕСЃС‚СЂРѕРёР» СЃРІРѕР№ СЃР°РјРѕР»РµС‚ РІ 1882 РіРѕРґСѓ." },
+
+      // РљРѕСЃРјРѕРЅР°РІС‚РёРєР°: РџРµСЂРІС‹Рµ
+      { q: "Р’ РєР°РєРѕРј РіРѕРґСѓ СЃРѕСЃС‚РѕСЏР»СЃСЏ Р»РµРіРµРЅРґР°СЂРЅС‹Р№ РїРѕР»С‘С‚ Р®СЂРёСЏ Р“Р°РіР°СЂРёРЅР°?", o: ["1957", "1961", "1988", "1965"], a: 1, e: "Р®СЂРёР№ Р“Р°РіР°СЂРёРЅ РїРѕР»РµС‚РµР» РІ РєРѕСЃРјРѕСЃ 12 Р°РїСЂРµР»СЏ 1961 РіРѕРґР°." },
+      { q: "РЎРєРѕР»СЊРєРѕ РјРёРЅСѓС‚ РґР»РёР»СЃСЏ РїРѕР»С‘С‚ Р®СЂРёСЏ Р“Р°РіР°СЂРёРЅР°?", o: ["108 РјРёРЅСѓС‚", "60 РјРёРЅСѓС‚", "24 С‡Р°СЃР°", "120 РјРёРЅСѓС‚"], a: 0, e: "РџРѕР»С‘С‚ Р“Р°РіР°СЂРёРЅР° РґР»РёР»СЃСЏ 108 РјРёРЅСѓС‚." },
+      { q: "РљС‚Рѕ Р±С‹Р» РіР»Р°РІРЅС‹Рј РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂРѕРј СЃРѕРІРµС‚СЃРєРѕР№ РєРѕСЃРјРёС‡РµСЃРєРѕР№ РїСЂРѕРіСЂР°РјРјС‹?", o: ["РЎРµСЂРіРµР№ РљРѕСЂРѕР»С‘РІ", "РђРЅРґСЂРµР№ РўСѓРїРѕР»РµРІ", "РўРёРјСѓСЂ Р­РЅРµРµРІ", "РњСЃС‚РёСЃР»Р°РІ РљРµР»РґС‹С€"], a: 0, e: "РЎРµСЂРіРµР№ РљРѕСЂРѕР»С‘РІ СЂСѓРєРѕРІРѕРґРёР» Р·Р°РїСѓСЃРєРѕРј РїРµСЂРІРѕРіРѕ СЃРїСѓС‚РЅРёРєР° Рё Р“Р°РіР°СЂРёРЅР°." },
+      { q: "Р§СЊРё РјР°С‚РµРјР°С‚РёС‡РµСЃРєРёРµ СЂР°СЃС‡РµС‚С‹ РґРѕРєР°Р·Р°Р»Рё Р±РµР·РѕРїР°СЃРЅРѕСЃС‚СЊ СЃРїСѓСЃРєР° РґР»СЏ Р“Р°РіР°СЂРёРЅР°?", o: ["РўРёРјСѓСЂ Р­РЅРµРµРІ", "РЎРµСЂРіРµР№ РљРѕСЂРѕР»С‘РІ", "РњСЃС‚РёСЃР»Р°РІ РљРµР»РґС‹С€", "РќРёРєРѕР»Р°Р№ РџРёР»СЋРіРёРЅ"], a: 0, e: "РўРёРјСѓСЂ Р­РЅРµРµРІ СЂР°СЃСЃС‡РёС‚Р°Р», С‡С‚Рѕ РїРµСЂРµРіСЂСѓР·РєРё РїСЂРё СЃРїСѓСЃРєРµ РЅРµ РѕРїР°СЃРЅС‹ РґР»СЏ С‡РµР»РѕРІРµРєР°." },
+      { q: "РљС‚Рѕ РїРµСЂРІС‹Рј РІ РёСЃС‚РѕСЂРёРё С‡РµР»РѕРІРµС‡РµСЃС‚РІР° РІС‹С€РµР» РІ РѕС‚РєСЂС‹С‚С‹Р№ РєРѕСЃРјРѕСЃ?", o: ["Р®СЂРёР№ Р“Р°РіР°СЂРёРЅ", "Р’Р°Р»РµРЅС‚РёРЅР° РўРµСЂРµС€РєРѕРІР°", "РђР»РµРєСЃРµР№ Р›РµРѕРЅРѕРІ", "РђРЅРґСЂРёСЏРЅ РќРёРєРѕР»Р°РµРІ"], a: 2, e: "РђР»РµРєСЃРµР№ Р›РµРѕРЅРѕРІ РІС‹С€РµР» РІ РѕС‚РєСЂС‹С‚С‹Р№ РєРѕСЃРјРѕСЃ РІ 1965 РіРѕРґСѓ." },
+      { q: "РљР°Рє Р·РІР°Р»Рё РїРµСЂРІСѓСЋ РІ РјРёСЂРµ Р¶РµРЅС‰РёРЅСѓ-РєРѕСЃРјРѕРЅР°РІС‚Р°?", o: ["Р’Р°Р»РµРЅС‚РёРЅР° Р“СЂРёР·РѕРґСѓР±РѕРІР°", "Р’Р°Р»РµРЅС‚РёРЅР° РўРµСЂРµС€РєРѕРІР°", "Р•Р»РµРЅР° РљРѕРЅРґР°РєРѕРІР°", "РЎРІРµС‚Р»Р°РЅР° РЎР°РІРёС†РєР°СЏ"], a: 1, e: "Р’Р°Р»РµРЅС‚РёРЅР° РўРµСЂРµС€РєРѕРІР° РїРѕР»РµС‚РµР»Р° РІ РєРѕСЃРјРѕСЃ РІ 1963 РіРѕРґСѓ." },
+      { q: "РљС‚Рѕ РїРµСЂРІС‹Рј РїСЂРѕРІС‘Р» РІ РєРѕСЃРјРѕСЃРµ Р±РѕР»РµРµ СЃСѓС‚РѕРє?", o: ["Р“РµСЂРјР°РЅ РўРёС‚РѕРІ", "Р®СЂРёР№ Р“Р°РіР°СЂРёРЅ", "РђРЅРґСЂРёСЏРЅ РќРёРєРѕР»Р°РµРІ", "Р’Р»Р°РґРёРјРёСЂ РљРѕРјР°СЂРѕРІ"], a: 0, e: "Р“РµСЂРјР°РЅ РўРёС‚РѕРІ РїСЂРѕРІРµР» РЅР° РѕСЂР±РёС‚Рµ 1 СЃСѓС‚РєРё Рё 1 С‡Р°СЃ РІ 1961 РіРѕРґСѓ." },
+      { q: "РљС‚Рѕ РєРѕРјР°РЅРґРѕРІР°Р» РїРµСЂРІС‹Рј РІ РјРёСЂРµ РјРЅРѕРіРѕРјРµСЃС‚РЅС‹Рј РєРѕСЂР°Р±Р»С‘Рј В«Р’РѕСЃС…РѕРґВ»?", o: ["Р’Р»Р°РґРёРјРёСЂ РљРѕРјР°СЂРѕРІ", "РџР°РІРµР» РџРѕРїРѕРІРёС‡", "РђР»РµРєСЃРµР№ Р›РµРѕРЅРѕРІ", "Р“РµСЂРјР°РЅ РўРёС‚РѕРІ"], a: 0, e: "Р’Р»Р°РґРёРјРёСЂ РљРѕРјР°СЂРѕРІ РєРѕРјР°РЅРґРѕРІР°Р» В«Р’РѕСЃС…РѕРґРѕРјВ» РІ 1964 РіРѕРґСѓ." },
+      { q: "РљС‚Рѕ СЃС‚Р°Р» РїРµСЂРІРѕР№ Р¶РµРЅС‰РёРЅРѕР№, РІС‹С€РµРґС€РµР№ РІ РѕС‚РєСЂС‹С‚С‹Р№ РєРѕСЃРјРѕСЃ?", o: ["РЎРІРµС‚Р»Р°РЅР° РЎР°РІРёС†РєР°СЏ", "Р’Р°Р»РµРЅС‚РёРЅР° РўРµСЂРµС€РєРѕРІР°", "Р•Р»РµРЅР° РЎРµСЂРѕРІР°", "Р•Р»РµРЅР° РљРѕРЅРґР°РєРѕРІР°"], a: 0, e: "РЎРІРµС‚Р»Р°РЅР° РЎР°РІРёС†РєР°СЏ РІС‹С€Р»Р° РІ РєРѕСЃРјРѕСЃ РІ 1984 РіРѕРґСѓ." },
+      { q: "РљС‚Рѕ Р±С‹Р»Р° РїРµСЂРІРѕР№ СЂРѕСЃСЃРёСЏРЅРєРѕР№, СЂР°Р±РѕС‚Р°РІС€РµР№ РЅР° Р±РѕСЂС‚Сѓ РњРљРЎ?", o: ["Р•Р»РµРЅР° РљРѕРЅРґР°РєРѕРІР°", "Р•Р»РµРЅР° РЎРµСЂРѕРІР°", "РЎРІРµС‚Р»Р°РЅР° РЎР°РІРёС†РєР°СЏ", "Р’Р°Р»РµРЅС‚РёРЅР° РўРµСЂРµС€РєРѕРІР°"], a: 1, e: "Р•Р»РµРЅР° РЎРµСЂРѕРІР° СЂР°Р±РѕС‚Р°Р»Р° РЅР° РњРљРЎ РІ 2014 РіРѕРґСѓ." },
+      { q: "РљС‚Рѕ РїРµСЂРІР°СЏ РёР· Р¶РµРЅС‰РёРЅ СЃРѕРІРµСЂС€РёР»Р° РґР»РёС‚РµР»СЊРЅС‹Р№ (РїРѕС‡С‚Рё РїРѕР»СѓРіРѕРґРѕРІРѕР№) РїРѕР»С‘С‚?", o: ["Р•Р»РµРЅР° РљРѕРЅРґР°РєРѕРІР°", "Р•Р»РµРЅР° РЎРµСЂРѕРІР°", "Р’Р°Р»РµРЅС‚РёРЅР° РўРµСЂРµС€РєРѕРІР°", "РЎРІРµС‚Р»Р°РЅР° РЎР°РІРёС†РєР°СЏ"], a: 0, e: "Р•Р»РµРЅР° РљРѕРЅРґР°РєРѕРІР° РїСЂРѕРІРµР»Р° РЅР° СЃС‚Р°РЅС†РёРё В«РњРёСЂВ» 169 СЃСѓС‚РѕРє." },
+      { q: "РљС‚Рѕ СЃРѕРІРµСЂС€РёР» СЃР°РјС‹Р№ РґР»РёС‚РµР»СЊРЅС‹Р№ РїРѕР»С‘С‚ РІ РёСЃС‚РѕСЂРёРё (437 СЃСѓС‚РѕРє)?", o: ["Р“РµРЅРЅР°РґРёР№ РџР°РґР°Р»РєР°", "Р’Р°Р»РµСЂРёР№ РџРѕР»СЏРєРѕРІ", "РЎРµСЂРіРµР№ РљСЂРёРєР°Р»С‘РІ", "Р“РµРѕСЂРіРёР№ Р”РѕР±СЂРѕРІРѕР»СЊСЃРєРёР№"], a: 1, e: "Р’Р°Р»РµСЂРёР№ РџРѕР»СЏРєРѕРІ РїСЂРѕРІРµР» РЅР° СЃС‚Р°РЅС†РёРё В«РњРёСЂВ» 437 СЃСѓС‚РѕРє." },
+      { q: "РљС‚Рѕ СЏРІР»СЏРµС‚СЃСЏ Р°Р±СЃРѕР»СЋС‚РЅС‹Рј СЂРµРєРѕСЂРґСЃРјРµРЅРѕРј РїРѕ СЃСѓРјРјР°СЂРЅРѕРјСѓ РІСЂРµРјРµРЅРё РІ РєРѕСЃРјРѕСЃРµ (878 СЃСѓС‚РѕРє)?", o: ["Р“РµРЅРЅР°РґРёР№ РџР°РґР°Р»РєР°", "Р’Р°Р»РµСЂРёР№ РџРѕР»СЏРєРѕРІ", "РЎРµСЂРіРµР№ РљСЂРёРєР°Р»С‘РІ", "Р®СЂРёР№ Р“Р°РіР°СЂРёРЅ"], a: 0, e: "Р“РµРЅРЅР°РґРёР№ РџР°РґР°Р»РєР° РїСЂРѕРІРµР» РІ РєРѕСЃРјРѕСЃРµ 878 СЃСѓС‚РѕРє Р·Р° 5 РїРѕР»С‘С‚РѕРІ." },
+      { q: "РљС‚Рѕ РїРµСЂРІС‹Рј РёР· СЂРѕСЃСЃРёР№СЃРєРёС… РєРѕСЃРјРѕРЅР°РІС‚РѕРІ РїРѕР»РµС‚РµР» РЅР° Р°РјРµСЂРёРєР°РЅСЃРєРѕРј С€Р°С‚С‚Р»Рµ?", o: ["РЎРµСЂРіРµР№ РљСЂРёРєР°Р»С‘РІ", "Р“РµРЅРЅР°РґРёР№ РџР°РґР°Р»РєР°", "Р®СЂРёР№ Р“Р°РіР°СЂРёРЅ", "РђР»РµРєСЃРµР№ Р›РµРѕРЅРѕРІ"], a: 0, e: "РЎРµСЂРіРµР№ РљСЂРёРєР°Р»С‘РІ РїРѕР»РµС‚РµР» РЅР° С€Р°С‚С‚Р»Рµ В«Р”РёСЃРєР°РІРµСЂРёВ» РІ 1994 РіРѕРґСѓ." },
+
+      // РљРѕСЃРјРѕРЅР°РІС‚РёРєР°: РЎРѕР±С‹С‚РёСЏ Рё С‚РµС…РЅРёРєР°
+      { q: "РљР°Рє Р·РІР°Р»Рё СЃРѕР±Р°Рє, РєРѕС‚РѕСЂС‹Рµ СЃР»РµС‚Р°Р»Рё РІ РєРѕСЃРјРѕСЃ Рё РІРµСЂРЅСѓР»РёСЃСЊ Р¶РёРІС‹РјРё?", o: ["Р›Р°Р№РєР° Рё РЎС‚СЂРµР»РєР°", "Р‘РµР»РєР° Рё РЎС‚СЂРµР»РєР°", "Р‘РµР»РєР° Рё Р›Р°Р№РєР°", "Р›Р°Р№РєР° Рё Р‘РµР»РєР°"], a: 1, e: "Р‘РµР»РєР° Рё РЎС‚СЂРµР»РєР° Р»РµС‚Р°Р»Рё РЅР° В«РЎРїСѓС‚РЅРёРєРµ-5В» РІ 1960 РіРѕРґСѓ." },
+      { q: "РљР°Рє РЅР°Р·С‹РІР°Р»СЃСЏ СЃРѕРІРµС‚СЃРєРёР№ РјРЅРѕРіРѕСЂР°Р·РѕРІС‹Р№ РєРѕСЃРјРёС‡РµСЃРєРёР№ РєРѕСЂР°Р±Р»СЊ?", o: ["Р‘СѓСЂР°РЅ", "Р’РѕСЃС‚РѕРє", "РЎРѕСЋР·", "РљР»РёРїРµСЂ"], a: 0, e: "В«Р‘СѓСЂР°РЅВ» СЃРѕРІРµСЂС€РёР» СЃРІРѕР№ РµРґРёРЅСЃС‚РІРµРЅРЅС‹Р№ РїРѕР»С‘С‚ РІ 1988 РіРѕРґСѓ." },
+      { q: "РљР°РєРѕРµ СЃРѕР±С‹С‚РёРµ РїСЂРѕРёР·РѕС€Р»Рѕ РІ 1957 РіРѕРґСѓ?", o: ["РџРѕР»С‘С‚ Р“Р°РіР°СЂРёРЅР°", "Р—Р°РїСѓСЃРє РїРµСЂРІРѕРіРѕ СЃРїСѓС‚РЅРёРєР°", "Р’С‹С…РѕРґ РІ РѕС‚РєСЂС‹С‚С‹Р№ РєРѕСЃРјРѕСЃ", "РџРµСЂРІС‹Р№ РіСЂСѓРїРїРѕРІРѕР№ РїРѕР»С‘С‚"], a: 1, e: "Р’ 1957 РіРѕРґСѓ Р±С‹Р» Р·Р°РїСѓС‰РµРЅ РїРµСЂРІС‹Р№ РёСЃРєСѓСЃСЃС‚РІРµРЅРЅС‹Р№ СЃРїСѓС‚РЅРёРє Р—РµРјР»Рё." },
+      { q: "РљР°Рє РЅР°Р·С‹РІР°Р»Р°СЃСЊ РїРµСЂРІР°СЏ РІ РјРёСЂРµ РѕСЂР±РёС‚Р°Р»СЊРЅР°СЏ СЃС‚Р°РЅС†РёСЏ?", o: ["РњРёСЂ", "РЎР°Р»СЋС‚-1", "РњРљРЎ", "РњРёСЂ-2"], a: 1, e: "РЎС‚Р°РЅС†РёСЏ В«РЎР°Р»СЋС‚-1В» Р±С‹Р»Р° Р·Р°РїСѓС‰РµРЅР° РІ 1971 РіРѕРґСѓ." },
+      { q: "Р§С‚Рѕ РѕР·РЅР°С‡Р°РµС‚ Р°Р±Р±СЂРµРІРёР°С‚СѓСЂР° РњРљРЎ?", o: ["РњРµР¶РґСѓРЅР°СЂРѕРґРЅР°СЏ РєРѕСЃРјРёС‡РµСЃРєР°СЏ СЃС‚Р°РЅС†РёСЏ", "РњР°СЂСЃРёР°РЅСЃРєР°СЏ РєРѕСЃРјРёС‡РµСЃРєР°СЏ СЃРёСЃС‚РµРјР°", "РњРёСЂРЅР°СЏ РєРѕСЃРјРёС‡РµСЃРєР°СЏ СЃС‚Р°РЅС†РёСЏ", "РњРµР¶РіР°Р»Р°РєС‚РёС‡РµСЃРєР°СЏ РєРѕСЃРјРёС‡РµСЃРєР°СЏ СЃС‚Р°РЅС†РёСЏ"], a: 0, e: "РњРљРЎ вЂ” СЌС‚Рѕ РњРµР¶РґСѓРЅР°СЂРѕРґРЅР°СЏ РєРѕСЃРјРёС‡РµСЃРєР°СЏ СЃС‚Р°РЅС†РёСЏ, СЂР°Р±РѕС‚Р°РµС‚ СЃ 1998 РіРѕРґР°." },
+      { q: "Р§С‚Рѕ РѕР·РЅР°С‡Р°РµС‚ Р°Р±Р±СЂРµРІРёР°С‚СѓСЂР° Р РћРЎ?", o: ["Р РѕСЃСЃРёР№СЃРєР°СЏ РѕСЂР±РёС‚Р°Р»СЊРЅР°СЏ СЃС‚Р°РЅС†РёСЏ", "Р Р°РєРµС‚РЅРѕ-РѕСЂР±РёС‚Р°Р»СЊРЅР°СЏ СЃРёСЃС‚РµРјР°", "Р РѕСЃСЃРёР№СЃРєРёР№ РѕСЂР±РёС‚Р°Р»СЊРЅС‹Р№ СЃРїСѓС‚РЅРёРє", "Р РѕСЃСЃРёР№СЃРєРёР№ РѕР±РѕСЂРѕРЅРЅС‹Р№ СЃРїСѓС‚РЅРёРє"], a: 0, e: "Р РћРЎ вЂ” СЌС‚Рѕ Р РѕСЃСЃРёР№СЃРєР°СЏ РѕСЂР±РёС‚Р°Р»СЊРЅР°СЏ СЃС‚Р°РЅС†РёСЏ, РєРѕС‚РѕСЂСѓСЋ РїР»Р°РЅРёСЂСѓСЋС‚ СЃРѕР·РґР°С‚СЊ РІ Р±СѓРґСѓС‰РµРј." },
+      { q: "Р§С‚Рѕ СЃР»СѓС‡РёР»РѕСЃСЊ СЃ СЌРєРёРїР°Р¶РµРј РєРѕСЂР°Р±Р»СЏ В«РЎРѕСЋР·-11В» РІ 1971 РіРѕРґСѓ?", o: ["РћРЅРё СЃРѕРІРµСЂС€РёР»Рё РїРµСЂРІС‹Р№ РІС‹С…РѕРґ РІ РєРѕСЃРјРѕСЃ", "РџСЂРѕРёР·РѕС€Р»Р° СЂР°Р·РіРµСЂРјРµС‚РёР·Р°С†РёСЏ, СЌРєРёРїР°Р¶ РїРѕРіРёР±", "РћРЅРё РїРµСЂРІС‹РјРё СЃС‚С‹РєРѕРІР°Р»РёСЃСЊ СЃ В«РђРїРѕР»Р»РѕРЅРѕРјВ»", "РћРЅРё РїРµСЂРІС‹РјРё РІС‹С€Р»Рё РЅР° РѕСЂР±РёС‚Сѓ Р›СѓРЅС‹"], a: 1, e: "РџСЂРё РІРѕР·РІСЂР°С‰РµРЅРёРё РЅР° Р—РµРјР»СЋ РїСЂРѕРёР·РѕС€Р»Р° СЂР°Р·РіРµСЂРјРµС‚РёР·Р°С†РёСЏ СЃРїСѓСЃРєР°РµРјРѕРіРѕ Р°РїРїР°СЂР°С‚Р°." },
+      { q: "Р§С‚Рѕ РѕР·РЅР°С‡Р°РµС‚ СЃР»РѕРІРѕ В«Р‘СѓСЂР°РЅВ»?", o: ["РЎРёР»СЊРЅС‹Р№ РІРµС‚РµСЂ СЃРѕ СЃРЅРµРіРѕРј", "РљРѕСЃРјРёС‡РµСЃРєР°СЏ СЃС‚Р°РЅС†РёСЏ", "РќР°Р·РІР°РЅРёРµ СЂР°РєРµС‚С‹", "РљРѕСЃРјРёС‡РµСЃРєРёР№ РєРѕСЂР°Р±Р»СЊ"], a: 0, e: "Р‘СѓСЂР°РЅ вЂ” СЌС‚Рѕ СЃРёР»СЊРЅС‹Р№ СЃРЅРµР¶РЅС‹Р№ РІРµС‚РµСЂ, С‡С‚Рѕ РїРѕРґС…РѕРґРёС‚ РґР»СЏ РєРѕСЃРјРёС‡РµСЃРєРѕРіРѕ РєРѕСЂР°Р±Р»СЏ." },
+
+      // РўРµС…РЅРёРєР° (Р›СѓРЅРѕС…РѕРґ)
+      { q: "РЎРєРѕР»СЊРєРѕ РєРѕР»С‘СЃ Р±С‹Р»Рѕ Сѓ СЃРѕРІРµС‚СЃРєРѕРіРѕ Р›СѓРЅРѕС…РѕРґР°?", o: ["4 РєРѕР»РµСЃР°", "6 РєРѕР»С‘СЃ", "8 РєРѕР»С‘СЃ", "10 РєРѕР»С‘СЃ"], a: 2, e: "РЈ Р›СѓРЅРѕС…РѕРґР° Р±С‹Р»Рѕ 8 РєРѕР»С‘СЃ, РєР°Р¶РґРѕРµ СЃРѕ СЃРІРѕРёРј СЌР»РµРєС‚СЂРѕРјРѕС‚РѕСЂРѕРј." },
+      { q: "РљР°Рє Р›СѓРЅРѕС…РѕРґ РїРµСЂРµР¶РёРІР°Р» Р»СѓРЅРЅСѓСЋ РЅРѕС‡СЊ (РґРѕ -170В°C)?", o: ["Р“СЂРµР»СЃСЏ РѕС‚ СЂР°РґРёРѕР°РєС‚РёРІРЅС‹С… СЌР»РµРјРµРЅС‚РѕРІ", "Р—Р°РєСЂС‹РІР°Р» СЃРѕР»РЅРµС‡РЅСѓСЋ Р±Р°С‚Р°СЂРµСЋ РєР°Рє РєСЂС‹С€РєСѓ", "РЈР»РµС‚Р°Р» РѕР±СЂР°С‚РЅРѕ РЅР° Р—РµРјР»СЋ", "РћРЅ СѓР»РµС‚Р°Р» РЅР° РѕСЂР±РёС‚Сѓ Р›СѓРЅС‹"], a: 1, e: "Р”РЅС‘Рј Р±Р°С‚Р°СЂРµСЏ Р·Р°СЂСЏР¶Р°Р»Р°СЃСЊ, Р° РЅР° РЅРѕС‡СЊ Р·Р°РєСЂС‹РІР°Р»Р°СЃСЊ, СЃРѕС…СЂР°РЅСЏСЏ С‚РµРїР»Рѕ РІРЅСѓС‚СЂРё." },
+      { q: "Р§С‚Рѕ РїРѕРјРѕРіР°Р»Рѕ РєРѕР»С‘СЃР°Рј Р›СѓРЅРѕС…РѕРґР° РЅРµ Р·Р°СЃС‚СЂРµРІР°С‚СЊ РІ Р»СѓРЅРЅРѕР№ РїС‹Р»Рё?", o: ["РЎРїРµС†РёР°Р»СЊРЅР°СЏ СЃРµС‚РєР° РЅР° РєРѕР»С‘СЃР°С…", "Р РµР°РєС‚РёРІРЅР°СЏ С‚СЏРіР°", "Р’РѕР·РґСѓС€РЅР°СЏ РїРѕРґСѓС€РєР°", "РўРѕР»СЃС‚С‹Р№ СЃР»РѕР№ СЂРµР·РёРЅС‹"], a: 0, e: "РќР° РєРѕР»С‘СЃР°С… Р±С‹Р»Р° РЅР°РґРµС‚Р° СЃРїРµС†РёР°Р»СЊРЅР°СЏ СЃРµС‚РєР°." }
+    ];
+
+    let questions = [];
+    let currentIndex = 0, score = 0, timer, timeLeft = 15, currentCorrectBtn = null;
+    let streak = 0, lifelineUsed = false;
+
+    const quizBox = document.getElementById('quizBox'), resultBox = document.getElementById('resultBox');
+    const questionText = document.getElementById('questionText'), optionsBox = document.getElementById('optionsBox');
+    const questionCounter = document.getElementById('questionCounter'), timerDisplay = document.getElementById('timerDisplay');
+    const progressFill = document.getElementById('progressFill'), explanationBox = document.getElementById('explanationBox');
+    const streakDisplay = document.getElementById('streakDisplay'), lifelineBtn = document.getElementById('lifelineBtn');
+
+    function shuffle(array) {
+      let currentIndex = array.length, randomIndex;
+      while (currentIndex != 0) {
+        randomIndex = Math.floor(Math.random() * currentIndex);
+        currentIndex--;
+        [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+      }
+      return array;
+    }
+
+    function startQuiz() {
+      // Р’С‹Р±РёСЂР°РµРј 10 СЃР»СѓС‡Р°Р№РЅС‹С… РІРѕРїСЂРѕСЃРѕРІ РёР· Р±Р°Р·С‹ РІ 35 С€С‚СѓРє
+      questions = shuffle([...allQuestions]).slice(0, 10);
+      currentIndex = 0; score = 0; streak = 0; lifelineUsed = false;
+      
+      streakDisplay.style.display = 'none';
+      streakDisplay.innerText = 'рџ”Ґ РЎРµСЂРёСЏ: 0';
+      lifelineBtn.disabled = false;
+      lifelineBtn.innerText = '50/50';
+      
+      quizBox.style.display = 'block'; resultBox.style.display = 'none';
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      resetState();
+      if (currentIndex >= questions.length) { showResults(); return; }
+      
+      const q = questions[currentIndex];
+      questionCounter.innerText = `Р’РѕРїСЂРѕСЃ ${currentIndex + 1} РёР· ${questions.length}`;
+      progressFill.style.width = `${((currentIndex) / questions.length) * 100}%`;
+      questionText.innerText = q.q;
+      
+      // РџРµСЂРµРјРµС€РёРІР°РµРј 4 РІР°СЂРёР°РЅС‚Р° РѕС‚РІРµС‚Р°
+      const shuffledOptions = q.o.map((text, index) => ({ text, isCorrect: index === q.a }));
+      shuffle(shuffledOptions);
+      currentCorrectBtn = null;
+      
+      shuffledOptions.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn'; 
+        btn.innerText = opt.text;
+        btn.dataset.isCorrect = opt.isCorrect; 
+        if (opt.isCorrect) currentCorrectBtn = btn;
+        btn.onclick = () => selectAnswer(btn, opt.isCorrect, q.e);
+        optionsBox.appendChild(btn);
+      });
+      
+      timeLeft = 15; timerDisplay.innerText = timeLeft; timerDisplay.style.color = '#ff4d4d';
+      timer = setInterval(() => {
+        timeLeft--; timerDisplay.innerText = timeLeft;
+        if (timeLeft <= 5) timerDisplay.style.color = '#ffb703';
+        if (timeLeft <= 0) { clearInterval(timer); timeOut(); }
+      }, 1000);
+    }
+
+    function resetState() {
+      clearInterval(timer); optionsBox.innerHTML = '';
+      explanationBox.style.display = 'none'; explanationBox.innerHTML = '';
+    }
+
+    function selectAnswer(selectedBtn, isCorrect, explanation) {
+      clearInterval(timer);
+      const allBtns = document.querySelectorAll('.option-btn');
+      allBtns.forEach(btn => btn.disabled = true);
+      
+      if (currentCorrectBtn) currentCorrectBtn.classList.add('correct');
+
+      if (isCorrect) {
+        selectedBtn.classList.add('correct');
+        score++;
+        streak++;
+        
+        if (streak > 1) {
+          streakDisplay.style.display = 'block';
+          streakDisplay.innerText = `рџ”Ґ РЎРµСЂРёСЏ: ${streak}`;
+        }
+        playCorrect();
+      } else {
+        selectedBtn.classList.add('wrong');
+        streak = 0;
+        streakDisplay.style.display = 'none';
+        playWrong();
+      }
+
+      explanationBox.innerText = explanation; 
+      explanationBox.style.display = 'block';
+
+      setTimeout(() => { currentIndex++; loadQuestion(); }, 2500);
+    }
+
+    function timeOut() {
+      const allBtns = document.querySelectorAll('.option-btn');
+      allBtns.forEach(btn => btn.disabled = true);
+      if (currentCorrectBtn) currentCorrectBtn.classList.add('correct');
+      
+      streak = 0;
+      streakDisplay.style.display = 'none';
+      playWrong();
+      
+      explanationBox.innerText = "Р’СЂРµРјСЏ РІС‹С€Р»Рѕ! " + questions[currentIndex].e;
+      explanationBox.style.display = 'block';
+      setTimeout(() => { currentIndex++; loadQuestion(); }, 2500);
+    }
+
+    function useFiftyFifty() {
+      if (lifelineUsed || !isPlaying()) return;
+      lifelineUsed = true;
+      lifelineBtn.disabled = true;
+      lifelineBtn.innerText = 'РСЃРї.';
+      
+      const allBtns = Array.from(document.querySelectorAll('.option-btn'));
+      // РўРµРїРµСЂСЊ РЅРµРїСЂР°РІРёР»СЊРЅС‹С… РІР°СЂРёР°РЅС‚РѕРІ 3, СЃРєСЂС‹РІР°РµРј 2 РёР· РЅРёС…
+      const wrongBtns = allBtns.filter(btn => btn.dataset.isCorrect === 'false');
+      
+      shuffle(wrongBtns);
+      wrongBtns[0].classList.add('hidden-option');
+      wrongBtns[1].classList.add('hidden-option');
+    }
+
+    function isPlaying() {
+      const allBtns = document.querySelectorAll('.option-btn');
+      return allBtns.length > 0 && !allBtns[0].disabled;
+    }
+
+    function showResults() {
+      quizBox.style.display = 'none'; 
+      resultBox.style.display = 'block';
+      progressFill.style.width = '100%';
+      
+      const finalScoreEl = document.getElementById('finalScore');
+      const highScoreEl = document.getElementById('highScore');
+      const resultMessage = document.getElementById('resultMessage');
+      const resultRank = document.getElementById('resultRank');
+      
+      finalScoreEl.innerText = `РўРІРѕР№ СЂРµР·СѓР»СЊС‚Р°С‚: ${score} РёР· 10`;
+      
+      if (score === 10) { window.unlockAchievement('quiz_master');
+        resultRank.innerText = "рџЏ† Р›РµРіРµРЅРґР° РєРѕСЃРјРѕСЃР°";
+        resultRank.style.color = "#ffb703";
+        resultMessage.innerText = "РќРµРІРµСЂРѕСЏС‚РЅРѕ! РўС‹ Р·РЅР°РµС€СЊ РёСЃС‚РѕСЂРёСЋ Р»СѓС‡С€Рµ СЃР°РјРёС… РєРѕСЃРјРѕРЅР°РІС‚РѕРІ! рџљЂ";
+        fireConfetti();
+      } else if (score >= 8) {
+        resultRank.innerText = "рџљЂ РђРєР°РґРµРјРёРє РєРѕСЃРјРѕРЅР°РІС‚РёРєРё";
+        resultRank.style.color = "#00f0ff";
+        resultMessage.innerText = "РћС‚Р»РёС‡РЅС‹Р№ СЂРµР·СѓР»СЊС‚Р°С‚! РўС‹ РЅР°СЃС‚РѕСЏС‰РёР№ СЌРєСЃРїРµСЂС‚.";
+        fireConfetti();
+      } else if (score >= 5) {
+        resultRank.innerText = "рџ› пёЏ Р®РЅС‹Р№ РєРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ";
+        resultRank.style.color = "#4ade80";
+        resultMessage.innerText = "РҐРѕСЂРѕС€РёР№ СЂРµР·СѓР»СЊС‚Р°С‚, РЅРѕ РµСЃС‚СЊ РєСѓРґР° СЂР°СЃС‚Рё!";
+      } else {
+        resultRank.innerText = "рџЊ± Р®РЅРіР°";
+        resultRank.style.color = "#9aa4c7";
+        resultMessage.innerText = "РџРѕРїСЂРѕР±СѓР№ РµС‰Рµ СЂР°Р·, РїСЂРѕС‡РёС‚Р°РІ РЅР°С€Рё СЃС‚Р°С‚СЊРё!";
+      }
+      
+      let highScore = localStorage.getItem('quizHighScore') || 0;
+      if (score > highScore) {
+        highScore = score; 
+        localStorage.setItem('quizHighScore', highScore);
+        resultMessage.innerText += " рџЋ‰ РќРѕРІС‹Р№ СЂРµРєРѕСЂРґ!";
+      }
+      highScoreEl.innerText = `Р›СѓС‡С€РёР№ СЂРµР·СѓР»СЊС‚Р°С‚: ${highScore} РёР· 10`;
+    }
+
+    function restartQuiz() { startQuiz(); }
+    
+    function fireConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.parentElement.clientWidth;
+      canvas.height = canvas.parentElement.clientHeight;
+      
+      let particles = [];
+      const colors = ['#ffb703', '#00f0ff', '#4ade80', '#ff4d4d', '#ffffff'];
+      
+      for (let i = 0; i < 100; i++) {
+        particles.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2 + 100,
+          vx: (Math.random() - 0.5) * 15,
+          vy: (Math.random() - 0.5) * 15 - 5,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 1
+        });
+      }
+      
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        particles.forEach(p => {
+          if (p.life > 0) {
+            alive = true;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.2;
+            p.life -= 0.01;
+            ctx.globalAlpha = p.life;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+          }
+        });
+        if (alive) requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    startQuiz();
+  </script>
+  <script src="../js/gamification.js"></script>
+  <button onclick="topFunction()" id="scrollToTopBtn" title="РќР°РІРµСЂС…">в†‘</button>
+  <script>
+    window.onscroll = function() { scrollFunction() };
+    function scrollFunction() {
+      const btn = document.getElementById("scrollToTopBtn");
+      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        btn.style.display = "block";
+      } else {
+        btn.style.display = "none";
+      }
+    }
+    function topFunction() {
+      document.body.scrollTop = 0;
+      document.documentElement.scrollTop = 0;
+    }
+  </script>
+  <script src="../js/search.js"></script>
+  <script src="../js/mascot.js"></script>
+</body>
+</html>
